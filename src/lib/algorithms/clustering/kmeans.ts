@@ -1,5 +1,5 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmResult, AlgorithmParameters, Centroid } from "../types";
+import type { AlgorithmSnapshot } from "../types";
 import { snapshot, makeResult, mean, distance, createRandom } from "../shared";
 function initializeCentroids(points: DataPoint[], k: number, method: "random" | "kmeans++", seed: number): Centroid[] {
     const random = createRandom(seed);
