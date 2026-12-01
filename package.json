@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:pages": "GITHUB_PAGES=true next build"
+    "build:pages": "node scripts/build-pages.cjs"
   },
   "dependencies": {
     "@xyflow/react": "^13.0.3",
