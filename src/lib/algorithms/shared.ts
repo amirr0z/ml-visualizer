@@ -1,4 +1,3 @@
-import type { DataPoint } from "@/lib/datasets/generateDataset";
 import type { AlgorithmResult, AlgorithmSnapshot, Centroid } from "./types";
 
 function distance(a: DataPoint | Centroid, b: DataPoint | Centroid) {
