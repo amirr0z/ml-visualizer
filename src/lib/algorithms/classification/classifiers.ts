@@ -1,6 +1,6 @@
+import type { DataPoint } from "@/lib/datasets/generateDataset";
 import type { AlgorithmResult, AlgorithmParameters } from "../types";
 import { snapshot, makeResult, mean, variance, distance, trainTestSplit, accuracy } from "../shared";
-import type { DataPoint } from "@/lib/datasets/generateDataset";
 export function runKNN(
     points: DataPoint[],
     params: AlgorithmParameters,

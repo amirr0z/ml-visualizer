@@ -1,6 +1,6 @@
+import type { DataPoint } from "@/lib/datasets/generateDataset";
 import type { AlgorithmResult, AlgorithmParameters, DecisionSplit, DecisionTreeNode } from "../types";
 import { snapshot, makeResult, trainTestSplit, accuracy } from "../shared";
-import type { DataPoint } from "@/lib/datasets/generateDataset";
 type TreeNode = DecisionTreeNode;
 function countTreeSplits(node: TreeNode): number {
     if (!node.feature || !node.left || !node.right) return 0;
