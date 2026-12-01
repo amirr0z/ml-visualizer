@@ -63,10 +63,6 @@ function initializeCentroids(points: DataPoint[], k: number, method: "random" | 
         }));
     }
     
-    // =============================================
-    // K-MEANS
-    // =============================================
-}
 export function runKMeans(points: DataPoint[], params: AlgorithmParameters, seed: number): AlgorithmResult {
     const k = Math.min(params.clusters, points.length);
     
