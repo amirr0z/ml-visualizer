@@ -11,7 +11,8 @@ import TrainingSummary from "@/components/visualizations/neural-network/Training
 export default function NeuralNetworkPlayground({points,learningRate,epochs,seed}:{points:DataPoint[];learningRate:number;epochs:number;seed:number}){
  const [mounted,setMounted]=useState(false);useEffect(()=>setMounted(true),[]);
  const nn=useNeuralNetwork(points,learningRate,epochs,seed);
- const controls=<NeuralNetworkControls activation={nn.activation} setActivation={nn.setActivation} sizes={nn.sizes} setSizes={nn.setSizes} setArch={nn.setArch} frame={nn.frame}/>;
+ const changeActivation=(value:import("@/lib/neural-network/types").Activation)=>{nn.setActivation(value);nn.reset();};
+ const controls=<NeuralNetworkControls activation={nn.activation} setActivation={changeActivation} sizes={nn.sizes} setSizes={nn.setSizes} setArch={nn.setArch} frame={nn.frame}/>;
  const execution=<NeuralNetworkExecution step={nn.step} epochs={epochs} historyLength={nn.history.length} playing={nn.playing} setPlaying={nn.setPlaying} setStep={nn.setStep} reset={nn.reset} next={nn.next} error={nn.error}/>;
  return <>{mounted&&document.getElementById("neural-network-controls-slot")&&createPortal(controls,document.getElementById("neural-network-controls-slot")!)}{mounted&&document.getElementById("neural-network-execution-slot")&&createPortal(execution,document.getElementById("neural-network-execution-slot")!)}<div className="space-y-5"><NetworkArchitecture frame={nn.frame}/><DecisionBoundary grid={nn.grid} points={points} positive={nn.positive} playing={nn.playing} epoch={nn.frame.epoch}/><TrainingSummary frame={nn.frame} step={nn.step} pointCount={points.length}/></div></>;
 }

@@ -1,5 +1,6 @@
-import type { Activation, Frame, Network, TrainingPoint } from "./types";
-export function trainOne(net:Network,data:{x:number;y:number;target:number}[],t:Activation,rate:number){
+import type { Activation, Network, TrainingPoint } from "./types";
+import { deriv, forward } from "./math";
+export function trainOne(net:Network,data:TrainingPoint[],t:Activation,rate:number){
  const next:Network={weights:net.weights.map(l=>l.map(r=>[...r])),biases:net.biases.map(l=>[...l])};
  const gw=next.weights.map(l=>l.map(r=>r.map(()=>0))),gb=next.biases.map(l=>l.map(()=>0));let loss=0;
  for(const p of data){const f=forward(next,p.x,p.y,t),o=Math.max(1e-7,Math.min(1-1e-7,f.out));loss-=p.target*Math.log(o)+(1-p.target)*Math.log(1-o);let d=[o-p.target];
