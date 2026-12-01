@@ -1,6 +1,6 @@
 "use client";
 import { BrainCircuit, Layers3, PanelLeftClose } from "lucide-react";
-import { algorithmGroups as groups } from "@/lib/algorithms/catalog";
+import { algorithmGroups as groups } from "@/lib/algorithms/registry";
 import type { AlgorithmName } from "@/lib/algorithms/types";
 interface Props { sidebarOpen:boolean; algorithm:AlgorithmName; selectAlgorithm:(value:string)=>void; setSidebarOpen:(value:boolean)=>void; }
 export default function AppSidebar({sidebarOpen,algorithm,selectAlgorithm,setSidebarOpen}:Props){return (
