@@ -1,5 +1,5 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmResult, AlgorithmSnapshot, AlgorithmParameters } from "../types";
+import type { AlgorithmResult, AlgorithmParameters, AlgorithmSnapshot } from "../types";
 import { snapshot, makeResult, mean, variance, mse } from "../shared";
 
 export function runLinearRegression(
@@ -124,7 +124,3 @@ export function runLinearRegression(
         "Linear regression learns a line by minimizing mean squared prediction error."
     );
 }
-
-// =============================================
-// PCA — TWO DIMENSIONS
-// =============================================

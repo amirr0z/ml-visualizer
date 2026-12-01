@@ -1,5 +1,5 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmResult, AlgorithmSnapshot, AlgorithmParameters, DecisionSplit, DecisionTreeNode } from "../types";
+import type { AlgorithmResult, AlgorithmParameters, DecisionSplit, DecisionTreeNode } from "../types";
 import { snapshot, makeResult, trainTestSplit, accuracy } from "../shared";
 
 type TreeNode = DecisionTreeNode;
@@ -171,21 +171,6 @@ function trainTree(
     };
 }
 
-function predictTree(node: TreeNode, point: DataPoint): number {
-    if (
-        !node.feature ||
-        node.threshold === undefined ||
-        !node.left ||
-        !node.right
-    ) {
-        return node.prediction;
-    }
-
-    return point[node.feature] <= node.threshold
-        ? predictTree(node.left, point)
-        : predictTree(node.right, point);
-}
-
 export function runTree(points: DataPoint[], params: AlgorithmParameters, seed: number, algorithm: "CART" | "C4.5"): AlgorithmResult {
     const { train, test } = trainTestSplit(points, seed);
     
@@ -269,7 +254,5 @@ export function runTree(points: DataPoint[], params: AlgorithmParameters, seed: 
         );
     }
     
-    // =============================================
-    // K NEAREST NEIGHBORS
     // =============================================
 }

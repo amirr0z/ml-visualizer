@@ -130,7 +130,3 @@ export function runPCA(points: DataPoint[]): AlgorithmResult {
         "PCA transforms correlated features into orthogonal principal components ordered by explained variance."
     );
 }
-
-// =============================================
-// LINEAR SVM
-// =============================================

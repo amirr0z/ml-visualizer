@@ -1,5 +1,5 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmResult, AlgorithmSnapshot, AlgorithmParameters, Centroid } from "../types";
+import type { AlgorithmResult, AlgorithmParameters, AlgorithmSnapshot, Centroid } from "../types";
 import { snapshot, makeResult, mean, distance, createRandom } from "../shared";
 
 function initializeCentroids(points: DataPoint[], k: number, method: "random" | "kmeans++", seed: number): Centroid[] {
@@ -67,7 +67,6 @@ function initializeCentroids(points: DataPoint[], k: number, method: "random" | 
     // K-MEANS
     // =============================================
 }
-
 export function runKMeans(points: DataPoint[], params: AlgorithmParameters, seed: number): AlgorithmResult {
     const k = Math.min(params.clusters, points.length);
     
@@ -218,9 +217,4 @@ export function runKMeans(points: DataPoint[], params: AlgorithmParameters, seed
             snapshots,
             "K-Means groups observations by minimizing within-cluster squared distances."
         );
-    }
-    
-    // =============================================
-    // CART / C4.5 DECISION TREE
-    // =============================================
 }

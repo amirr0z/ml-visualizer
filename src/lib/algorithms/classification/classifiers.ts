@@ -1,5 +1,5 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmResult, AlgorithmSnapshot } from "../types";
+import type { AlgorithmResult, AlgorithmParameters } from "../types";
 import { snapshot, makeResult, mean, variance, distance, trainTestSplit, accuracy } from "../shared";
 
 export function runKNN(
@@ -107,7 +107,6 @@ export function runKNN(
 
 // =============================================
 // GAUSSIAN NAIVE BAYES
-// =============================================
 
 export function runNaiveBayes(
     points: DataPoint[],
@@ -392,4 +391,3 @@ export function runSVM(
 
 // =============================================
 // PUBLIC ENGINE ENTRY
-// =============================================
