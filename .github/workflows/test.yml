@@ -26,5 +26,7 @@ jobs:
         run: npm run build
       - name: Build GitHub Pages export
         run: npm run build:pages
+      - name: Lint
+        run: npm run lint
       - name: Check patch whitespace
         run: git diff --check
