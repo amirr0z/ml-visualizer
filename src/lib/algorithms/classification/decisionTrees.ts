@@ -268,6 +268,3 @@ export function runTree(points: DataPoint[], params: AlgorithmParameters, seed: 
                 : "C4.5 uses information gain ratio to select decision splits."
         );
     }
-    
-    // =============================================
-}
