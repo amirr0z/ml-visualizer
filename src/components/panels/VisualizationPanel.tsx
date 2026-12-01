@@ -6,8 +6,8 @@ import type { AlgorithmName, AlgorithmResult, AlgorithmSnapshot } from "@/lib/al
 import type { DataPoint, DatasetName } from "@/lib/datasets/generateDataset";
 import NeuralNetworkPlayground from "@/components/visualizations/NeuralNetworkPlayground";
 type DatasetMeta = {name:DatasetName;label:string;description:string};
-interface Props { selectedDataset?:DatasetMeta; algorithm:AlgorithmName; samples:number; currentSnapshot?:AlgorithmSnapshot; showLabels:boolean; seed:number; setSeed:(v:(n:number)=>number)=>void; resetExecution:()=>void; points:DataPoint[]; result:AlgorithmResult; currentStep:number; totalSteps:number; formatMetric:(value:number)=>string; guide:{idea:string;mechanics:string[];assumptions:string[];complexity:string}; setCurrentStep:(v:number|((n:number)=>number))=>void; setPlaying:(v:boolean)=>void; learningRate:number; epochs:number; }
-export default function VisualizationPanel({selectedDataset,algorithm,samples,currentSnapshot,showLabels,seed,setSeed,resetExecution,points,result,currentStep,totalSteps,formatMetric,guide,setCurrentStep,setPlaying,learningRate,epochs}:Props){return (
+interface Props { selectedDataset?:DatasetMeta; algorithm:AlgorithmName; samples:number; currentSnapshot?:AlgorithmSnapshot; showLabels:boolean; seed:number; setSeed:(v:(n:number)=>number)=>void; resetExecution:()=>void; points:DataPoint[]; result:AlgorithmResult; currentStep:number; totalSteps:number; formatMetric:(value:number)=>string; guide:{idea:string;mechanics:string[];assumptions:string[];complexity:string}; setCurrentStep:(v:number|((n:number)=>number))=>void; setPlaying:(v:boolean)=>void; learningRate:number; epochs:number; resetKey:string; }
+export default function VisualizationPanel({selectedDataset,algorithm,samples,currentSnapshot,showLabels,seed,setSeed,resetExecution,points,result,currentStep,totalSteps,formatMetric,guide,setCurrentStep,setPlaying,learningRate,epochs,resetKey}:Props){return (
 <section className="panel visualization-panel visualization-scroll-area">
               <div className="panel-header">
                 <div><div className="panel-title">Algorithm Workspace</div><div className="panel-description">{selectedDataset?.label} · {algorithm} · {samples} observations</div></div>
@@ -15,7 +15,7 @@ export default function VisualizationPanel({selectedDataset,algorithm,samples,cu
               </div>
               <div className="visualization-scroll-content">
                 {algorithm === "Neural Network" ? (
-                  <NeuralNetworkPlayground points={points} learningRate={learningRate} epochs={epochs} seed={seed} />
+                  <NeuralNetworkPlayground key={resetKey} points={points} learningRate={learningRate} epochs={epochs} seed={seed} />
                 ) : <>
                 <section className="viz-section">
                   <div className="viz-section-heading"><div><div className="viz-section-title">Data visualization</div><div className="panel-description">Observe how the selected algorithm changes the data representation.</div></div><button className="text-button" onClick={() => { setSeed(v => v + 1); resetExecution(); }}><Shuffle size={13} />Regenerate</button></div>

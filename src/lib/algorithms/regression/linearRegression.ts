@@ -8,7 +8,6 @@ export function runLinearRegression(
 ): AlgorithmResult {
     const snapshots: AlgorithmSnapshot[] = [];
 
-    const xMean = mean(points.map(p => p.x));
     const yMean = mean(points.map(p => p.y));
 
     let slope = 0;

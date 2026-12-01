@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
+import { useMounted } from "@/hooks/useMounted";
 import type { DataPoint } from "@/lib/datasets/generateDataset";
 import type {
     Centroid,
@@ -41,12 +42,9 @@ export default function ScatterPlot({
     decisionSplits = [],
     highlightedPointIds = [],
 }: Props) {
-    const [mounted, setMounted] = useState(false);
+    const mounted = useMounted();
     const id = useId().replace(/:/g, "");
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     const size = 1000;
     const padding = 65;
