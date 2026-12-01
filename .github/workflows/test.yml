@@ -24,3 +24,5 @@ jobs:
         run: npm ci
       - name: Type-check and build
         run: npm run build
+      - name: Check patch whitespace
+        run: git diff --check
