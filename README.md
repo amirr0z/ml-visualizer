@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ML Laboratory
 
-## Getting Started
+An interactive, browser-only machine learning visualizer built with Next.js, React, TypeScript, and Tailwind CSS. Datasets are generated locally in the browser; no backend or external API is required.
 
-First, run the development server:
+## Run locally
+
+Requires Node.js 22 or newer.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For a production server build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## GitHub Pages
 
-To learn more about Next.js, take a look at the following resources:
+Build the static export locally:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build:pages
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The exported site is written to `out/`. The Pages build applies the repository base path automatically. The deployment workflow uses this command when a push reaches `main`; the `test` branch has its own build-validation workflow and does not deploy.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+├── app/                         # Next.js route, root layout, global styles
+├── components/
+│   ├── layout/                  # App header, sidebar, workspace composition
+│   ├── panels/                  # Dataset, execution, and visualization panels
+│   ├── providers/               # Theme provider
+│   └── visualizations/
+│       ├── neural-network/      # NN controls, execution, architecture, boundary
+│       ├── NeuralNetworkPlayground.tsx
+│       ├── DecisionTreeView.tsx
+│       └── ScatterPlot.tsx
+├── hooks/
+│   ├── useAlgorithmWorkspace.ts # Shared workspace state and algorithm playback
+│   └── useNeuralNetwork.ts      # NN training state and history
+└── lib/
+    ├── algorithms/              # Algorithm registry, metadata, engine, implementations
+    ├── datasets/                 # Synthetic dataset generation
+    ├── execution/                # Execution timeline helpers
+    ├── neural-network/           # NN types, forward pass, initialization, training
+    └── utils/                    # Shared formatting helpers
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture notes
+
+- `app/page.tsx` composes the layout and panels; workspace state lives in a dedicated hook.
+- Algorithm implementations are dispatched through `lib/algorithms/engine.ts`.
+- The neural-network playground is split by responsibility. Its mathematical operations and training updates are separate from React state and presentation components.
+- Dataset and execution controls remain in the side column. The visualization workspace retains its independently scrollable area.
+- Computation is client-side; the project does not require a server for its algorithms.
+
+## Validation
+
+Pushes to `test` run the normal Next.js production build and the GitHub Pages static export. The Pages deployment workflow is restricted to `main`.
