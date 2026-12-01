@@ -1,6 +1,7 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmSnapshot } from "../types";
+import type { AlgorithmResult, AlgorithmSnapshot } from "../types";
 import { snapshot, makeResult, mean } from "../shared";
+
 export function runPCA(points: DataPoint[]): AlgorithmResult {
     const snapshots: AlgorithmSnapshot[] = [];
 

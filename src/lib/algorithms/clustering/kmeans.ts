@@ -1,6 +1,7 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmSnapshot } from "../types";
+import type { AlgorithmResult, AlgorithmSnapshot, AlgorithmParameters, Centroid } from "../types";
 import { snapshot, makeResult, mean, distance, createRandom } from "../shared";
+
 function initializeCentroids(points: DataPoint[], k: number, method: "random" | "kmeans++", seed: number): Centroid[] {
     const random = createRandom(seed);
     
@@ -222,6 +223,4 @@ export function runKMeans(points: DataPoint[], params: AlgorithmParameters, seed
     // =============================================
     // CART / C4.5 DECISION TREE
     // =============================================
-    
-    type TreeNode = DecisionTreeNode;
 }

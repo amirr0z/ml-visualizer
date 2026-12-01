@@ -1,6 +1,7 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmSnapshot } from "../types";
+import type { AlgorithmResult, AlgorithmSnapshot } from "../types";
 import { snapshot, makeResult, mean, variance, distance, trainTestSplit, accuracy } from "../shared";
+
 export function runKNN(
     points: DataPoint[],
     params: AlgorithmParameters,
@@ -251,6 +252,7 @@ export function runNaiveBayes(
 // =============================================
 // LINEAR REGRESSION
 // =============================================
+
 export function runSVM(
     points: DataPoint[],
     params: AlgorithmParameters,
