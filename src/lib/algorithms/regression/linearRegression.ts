@@ -1,7 +1,7 @@
 import type { AlgorithmResult, AlgorithmParameters } from "../types";
 import { snapshot, makeResult, mean, variance, mse } from "../shared";
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-function runLinearRegression(
+export function runLinearRegression(
     points: DataPoint[],
     params: AlgorithmParameters
 ): AlgorithmResult {

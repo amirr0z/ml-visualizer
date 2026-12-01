@@ -1,22 +1,23 @@
+import type { DataPoint } from "@/lib/datasets/generateDataset";
 import type { AlgorithmResult, AlgorithmSnapshot, Centroid } from "./types";
 
-function distance(a: DataPoint | Centroid, b: DataPoint | Centroid) {
+export function distance(a: DataPoint | Centroid, b: DataPoint | Centroid) {
     return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
-function mean(values: number[]) {
+export function mean(values: number[]) {
     return values.length
         ? values.reduce((a, b) => a + b, 0) / values.length
         : 0;
 }
 
-function variance(values: number[]) {
+export function variance(values: number[]) {
     if (!values.length) return 0;
     const m = mean(values);
     return mean(values.map(v => (v - m) ** 2));
 }
 
-function createRandom(seed: number) {
+export function createRandom(seed: number) {
     let state = seed >>> 0;
 
     return () => {
@@ -25,7 +26,7 @@ function createRandom(seed: number) {
     };
 }
 
-function shuffle<T>(items: T[], seed: number): T[] {
+export function shuffle<T>(items: T[], seed: number): T[] {
     const result = [...items];
     const random = createRandom(seed);
 
@@ -37,7 +38,7 @@ function shuffle<T>(items: T[], seed: number): T[] {
     return result;
 }
 
-function snapshot(
+export function snapshot(
     index: number,
     phase: AlgorithmSnapshot["phase"],
     title: string,
@@ -54,7 +55,7 @@ function snapshot(
     };
 }
 
-function makeResult(
+export function makeResult(
     algorithm: AlgorithmResult["algorithm"],
     snapshots: AlgorithmSnapshot[],
     summary: string
@@ -67,7 +68,7 @@ function makeResult(
     };
 }
 
-function trainTestSplit(points: DataPoint[], seed: number) {
+export function trainTestSplit(points: DataPoint[], seed: number) {
     const shuffled = shuffle(points, seed);
     const split = Math.max(1, Math.floor(shuffled.length * 0.8));
 
@@ -77,7 +78,7 @@ function trainTestSplit(points: DataPoint[], seed: number) {
     };
 }
 
-function accuracy(actual: number[], predicted: number[]) {
+export function accuracy(actual: number[], predicted: number[]) {
     if (!actual.length) return 0;
 
     return actual.filter(
@@ -85,7 +86,7 @@ function accuracy(actual: number[], predicted: number[]) {
     ).length / actual.length;
 }
 
-function mse(actual: number[], predicted: number[]) {
+export function mse(actual: number[], predicted: number[]) {
     if (!actual.length) return 0;
 
     return mean(actual.map(
