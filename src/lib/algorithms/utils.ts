@@ -1,6 +1,8 @@
 import type { AlgorithmParameters } from "./types";
 
-export function safeParameters(parameters: AlgorithmParameters): AlgorithmParameters {
+export function safeParameters(
+    parameters: AlgorithmParameters,
+): AlgorithmParameters {
     return {
         ...parameters,
         clusters: Math.max(2, Math.min(8, Math.floor(parameters.clusters))),

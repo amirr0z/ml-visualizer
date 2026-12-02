@@ -1,34 +1,40 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
-import type { AlgorithmResult, AlgorithmParameters, AlgorithmSnapshot } from "../types";
+import type {
+    AlgorithmResult,
+    AlgorithmParameters,
+    AlgorithmSnapshot,
+} from "../types";
 import { snapshot, makeResult, mean, variance, mse } from "../shared";
 
 export function runLinearRegression(
     points: DataPoint[],
-    params: AlgorithmParameters
+    params: AlgorithmParameters,
 ): AlgorithmResult {
     const snapshots: AlgorithmSnapshot[] = [];
 
-    const yMean = mean(points.map(p => p.y));
+    const yMean = mean(points.map((p) => p.y));
 
     let slope = 0;
     let intercept = yMean;
 
-    snapshots.push(snapshot(
-        0,
-        "initialization",
-        "Initialize regression model",
-        "Start with a horizontal line at the mean target value.",
-        {
-            regressionLine: { slope, intercept },
-            equation: "ŷ = wx + b",
-            metrics: {
-                mse: mse(
-                    points.map(p => p.y),
-                    points.map(() => intercept)
-                )
+    snapshots.push(
+        snapshot(
+            0,
+            "initialization",
+            "Initialize regression model",
+            "Start with a horizontal line at the mean target value.",
+            {
+                regressionLine: { slope, intercept },
+                equation: "ŷ = wx + b",
+                metrics: {
+                    mse: mse(
+                        points.map((p) => p.y),
+                        points.map(() => intercept),
+                    ),
+                },
             },
-        }
-    ));
+        ),
+    );
 
     const learningRate = params.learningRate;
 
@@ -36,7 +42,7 @@ export function runLinearRegression(
         let gradientW = 0;
         let gradientB = 0;
 
-        points.forEach(point => {
+        points.forEach((point) => {
             const prediction = slope * point.x + intercept;
             const error = prediction - point.y;
 
@@ -50,35 +56,35 @@ export function runLinearRegression(
         slope -= learningRate * gradientW;
         intercept -= learningRate * gradientB;
 
-        const predictions = points.map(
-            p => slope * p.x + intercept
-        );
+        const predictions = points.map((p) => slope * p.x + intercept);
 
         const error = mse(
-            points.map(p => p.y),
-            predictions
+            points.map((p) => p.y),
+            predictions,
         );
 
         if (
             epoch % Math.max(1, Math.floor(params.epochs / 20)) === 0 ||
             epoch === params.epochs - 1
         ) {
-            snapshots.push(snapshot(
-                snapshots.length,
-                "training",
-                `Gradient descent — epoch ${epoch + 1}`,
-                "Update slope and intercept using the gradients of mean squared error.",
-                {
-                    regressionLine: { slope, intercept },
-                    equation: "w ← w - α(∂MSE/∂w)",
-                    metrics: {
-                        epoch: epoch + 1,
-                        mse: error,
-                        slope,
-                        intercept,
+            snapshots.push(
+                snapshot(
+                    snapshots.length,
+                    "training",
+                    `Gradient descent — epoch ${epoch + 1}`,
+                    "Update slope and intercept using the gradients of mean squared error.",
+                    {
+                        regressionLine: { slope, intercept },
+                        equation: "w ← w - α(∂MSE/∂w)",
+                        metrics: {
+                            epoch: epoch + 1,
+                            mse: error,
+                            slope,
+                            intercept,
+                        },
                     },
-                }
-            ));
+                ),
+            );
         }
 
         if (Math.abs(gradientW) + Math.abs(gradientB) < params.tolerance) {
@@ -86,40 +92,38 @@ export function runLinearRegression(
         }
     }
 
-    const predictions = points.map(
-        p => slope * p.x + intercept
-    );
+    const predictions = points.map((p) => slope * p.x + intercept);
 
-    const actual = points.map(p => p.y);
+    const actual = points.map((p) => p.y);
 
     const residual = mse(actual, predictions);
 
     const total = variance(actual) * actual.length;
 
-    const r2 = total === 0
-        ? 0
-        : 1 - (residual * actual.length) / total;
+    const r2 = total === 0 ? 0 : 1 - (residual * actual.length) / total;
 
-    snapshots.push(snapshot(
-        snapshots.length,
-        "evaluation",
-        "Evaluate regression model",
-        "Measure the final prediction error and coefficient of determination.",
-        {
-            regressionLine: { slope, intercept },
-            equation: `ŷ = ${slope.toFixed(4)}x + ${intercept.toFixed(4)}`,
-            metrics: {
-                mse: residual,
-                r2,
-                slope,
-                intercept,
+    snapshots.push(
+        snapshot(
+            snapshots.length,
+            "evaluation",
+            "Evaluate regression model",
+            "Measure the final prediction error and coefficient of determination.",
+            {
+                regressionLine: { slope, intercept },
+                equation: `ŷ = ${slope.toFixed(4)}x + ${intercept.toFixed(4)}`,
+                metrics: {
+                    mse: residual,
+                    r2,
+                    slope,
+                    intercept,
+                },
             },
-        }
-    ));
+        ),
+    );
 
     return makeResult(
         "Linear Regression",
         snapshots,
-        "Linear regression learns a line by minimizing mean squared prediction error."
+        "Linear regression learns a line by minimizing mean squared prediction error.",
     );
 }

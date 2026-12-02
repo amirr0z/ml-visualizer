@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import "./globals.css";
@@ -17,9 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

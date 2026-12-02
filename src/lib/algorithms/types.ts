@@ -1,4 +1,3 @@
-
 import type { DataPoint } from "@/lib/datasets/generateDataset";
 
 export type AlgorithmName =

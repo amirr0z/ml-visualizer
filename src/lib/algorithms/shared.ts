@@ -14,7 +14,7 @@ export function mean(values: number[]) {
 export function variance(values: number[]) {
     if (!values.length) return 0;
     const m = mean(values);
-    return mean(values.map(v => (v - m) ** 2));
+    return mean(values.map((v) => (v - m) ** 2));
 }
 
 export function createRandom(seed: number) {
@@ -43,7 +43,7 @@ export function snapshot(
     phase: AlgorithmSnapshot["phase"],
     title: string,
     description: string,
-    extra: Partial<AlgorithmSnapshot> = {}
+    extra: Partial<AlgorithmSnapshot> = {},
 ): AlgorithmSnapshot {
     return {
         index,
@@ -58,7 +58,7 @@ export function snapshot(
 export function makeResult(
     algorithm: AlgorithmResult["algorithm"],
     snapshots: AlgorithmSnapshot[],
-    summary: string
+    summary: string,
 ): AlgorithmResult {
     return {
         algorithm,
@@ -81,15 +81,14 @@ export function trainTestSplit(points: DataPoint[], seed: number) {
 export function accuracy(actual: number[], predicted: number[]) {
     if (!actual.length) return 0;
 
-    return actual.filter(
-        (value, index) => value === predicted[index]
-    ).length / actual.length;
+    return (
+        actual.filter((value, index) => value === predicted[index]).length /
+        actual.length
+    );
 }
 
 export function mse(actual: number[], predicted: number[]) {
     if (!actual.length) return 0;
 
-    return mean(actual.map(
-        (value, index) => (value - predicted[index]) ** 2
-    ));
+    return mean(actual.map((value, index) => (value - predicted[index]) ** 2));
 }

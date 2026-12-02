@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useId } from "react";
@@ -45,7 +44,6 @@ export default function ScatterPlot({
     const mounted = useMounted();
     const id = useId().replace(/:/g, "");
 
-
     const size = 1000;
     const padding = 65;
 
@@ -53,12 +51,9 @@ export default function ScatterPlot({
     const max = 1.5;
 
     const scale = (value: number) =>
-        padding +
-        ((value - min) / (max - min)) *
-        (size - padding * 2);
+        padding + ((value - min) / (max - min)) * (size - padding * 2);
 
-    const yScale = (value: number) =>
-        size - scale(value);
+    const yScale = (value: number) => size - scale(value);
 
     const hasLine =
         regressionLine &&
@@ -73,9 +68,9 @@ export default function ScatterPlot({
         ? regressionLine.slope * max + regressionLine.intercept
         : 0;
 
-    const classes = Array.from(new Set(
-        points.map(p => assignments?.[p.id] ?? p.label)
-    )).sort((a, b) => a - b);
+    const classes = Array.from(
+        new Set(points.map((p) => assignments?.[p.id] ?? p.label)),
+    ).sort((a, b) => a - b);
 
     if (!mounted) {
         return (
@@ -91,14 +86,12 @@ export default function ScatterPlot({
 
     return (
         <div className="plot-container">
-
             <div className="plot-heading">
                 <span>{title}</span>
                 <span>{points.length} samples</span>
             </div>
 
             <div className="plot-stage">
-
                 <svg
                     viewBox={`0 0 ${size} ${size}`}
                     preserveAspectRatio="xMidYMid meet"
@@ -106,7 +99,6 @@ export default function ScatterPlot({
                     role="img"
                     aria-label={title}
                 >
-
                     <defs>
                         <pattern
                             id={`grid-${id}`}
@@ -166,18 +158,26 @@ export default function ScatterPlot({
                     {decisionSplits.map((split, index) => (
                         <line
                             key={index}
-                            x1={split.feature === "x"
-                                ? scale(split.threshold)
-                                : padding}
-                            x2={split.feature === "x"
-                                ? scale(split.threshold)
-                                : size - padding}
-                            y1={split.feature === "x"
-                                ? padding
-                                : yScale(split.threshold)}
-                            y2={split.feature === "x"
-                                ? size - padding
-                                : yScale(split.threshold)}
+                            x1={
+                                split.feature === "x"
+                                    ? scale(split.threshold)
+                                    : padding
+                            }
+                            x2={
+                                split.feature === "x"
+                                    ? scale(split.threshold)
+                                    : size - padding
+                            }
+                            y1={
+                                split.feature === "x"
+                                    ? padding
+                                    : yScale(split.threshold)
+                            }
+                            y2={
+                                split.feature === "x"
+                                    ? size - padding
+                                    : yScale(split.threshold)
+                            }
                             stroke="#f97316"
                             strokeWidth="2"
                             strokeDasharray="8 5"
@@ -187,17 +187,19 @@ export default function ScatterPlot({
 
                     {/* Data points */}
 
-                    {points.map(point => {
+                    {points.map((point) => {
                         const cluster = assignments?.[point.id];
 
-                        const color = cluster !== undefined
-                            ? COLORS[cluster % COLORS.length]
-                            : showLabels
-                                ? COLORS[point.label % COLORS.length]
-                                : "var(--plot-neutral)";
+                        const color =
+                            cluster !== undefined
+                                ? COLORS[cluster % COLORS.length]
+                                : showLabels
+                                  ? COLORS[point.label % COLORS.length]
+                                  : "var(--plot-neutral)";
 
-                        const highlighted =
-                            highlightedPointIds.includes(point.id);
+                        const highlighted = highlightedPointIds.includes(
+                            point.id,
+                        );
 
                         return (
                             <circle
@@ -206,9 +208,10 @@ export default function ScatterPlot({
                                 cy={yScale(point.y)}
                                 r={highlighted ? 12 : 8}
                                 fill={color}
-                                stroke={highlighted
-                                    ? "#f97316"
-                                    : "var(--plot-point-stroke)"
+                                stroke={
+                                    highlighted
+                                        ? "#f97316"
+                                        : "var(--plot-point-stroke)"
                                 }
                                 strokeWidth={highlighted ? 4 : 2}
                                 opacity={highlighted ? 1 : 0.88}
@@ -220,8 +223,7 @@ export default function ScatterPlot({
                                     {"\n"}Class: {point.label}
                                     {cluster !== undefined
                                         ? `\nCluster: ${cluster + 1}`
-                                        : ""
-                                    }
+                                        : ""}
                                 </title>
                             </circle>
                         );
@@ -229,7 +231,7 @@ export default function ScatterPlot({
 
                     {/* Centroids */}
 
-                    {centroids.map(center => (
+                    {centroids.map((center) => (
                         <g
                             key={center.id}
                             transform={`translate(${scale(center.x)}, ${yScale(center.y)})`}
@@ -273,16 +275,13 @@ export default function ScatterPlot({
                     >
                         Feature 2
                     </text>
-
                 </svg>
-
             </div>
 
             {/* Legend */}
 
             <div className="plot-legend">
-
-                {classes.map(label => (
+                {classes.map((label) => (
                     <div key={label} className="legend-item">
                         <span
                             className="legend-dot"
@@ -298,15 +297,16 @@ export default function ScatterPlot({
 
                 {centroids.length > 0 && (
                     <div className="legend-item">
-                        <span className="legend-dot" style={{
-                            backgroundColor: "#f97316",
-                        }} />
+                        <span
+                            className="legend-dot"
+                            style={{
+                                backgroundColor: "#f97316",
+                            }}
+                        />
                         Centroids
                     </div>
                 )}
-
             </div>
-
         </div>
     );
 }
