@@ -16,7 +16,7 @@ export default function AppSidebar({ sidebarOpen, algorithm, selectAlgorithm, se
       <div className="h-[66px] px-5 flex items-center justify-between border-b shrink-0" style={{ borderColor: "var(--border)" }}>
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}><BrainCircuit size={21} /></div>
-          <div><div className="text-sm font-semibold">ML Laboratory</div><div className="text-[9px] tracking-[1.6px] uppercase mt-0.5" style={{ color: "var(--text-muted)" }}>Interactive Learning</div></div>
+          <div><div className="text-sm font-semibold">ML Laboratory</div><div className="text-[9px] tracking-[1.6px] uppercase mt-0.5" style={{ color: "var(--text-muted)" }}>{t("Interactive Learning")}</div></div>
         </div>
         <button className="icon-button md:hidden" onClick={() => setSidebarOpen(false)} aria-label="Close sidebar"><PanelLeftClose size={17} /></button>
       </div>

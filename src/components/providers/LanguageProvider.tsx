@@ -6,6 +6,7 @@ type LanguageContextValue = { language: Language; setLanguage: (language: Langua
 
 const fa: Record<string, string> = {
   "Interactive algorithm workspace": "محیط تعاملی الگوریتم‌ها",
+  "Interactive Learning": "یادگیری تعاملی",
   "Parameters": "پارامترها",
   "initialization": "مقداردهی اولیه",
   "works": "عمل می‌کند",

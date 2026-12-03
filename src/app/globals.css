@@ -1121,3 +1121,12 @@ html[dir="rtl"] .execution-button { direction: ltr; }
   transition: background-color .15s ease, color .15s ease;
 }
 .language-button:hover { background: var(--panel-hover); color: var(--text-primary); }
+
+
+@media (max-width: 767px) {
+  html[dir="rtl"] .app-sidebar {
+    inset: 0 0 0 auto;
+    border-left: 1px solid var(--border);
+    border-right: 0;
+  }
+}
