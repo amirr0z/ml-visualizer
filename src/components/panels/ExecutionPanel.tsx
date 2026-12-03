@@ -36,7 +36,7 @@ export default function ExecutionPanel({
     return (
         <section className="panel execution-panel execution-fixed">
             <div id="neural-network-execution-slot" className={algorithm === "Neural Network" ? "" : "hidden"} />
-            {algorithm !== "Neural Network" ? (
+            {algorithm !== "Neural Network" && (
                 <>
                     <div className="flex items-center justify-between gap-2">
                         <div>
@@ -51,7 +51,7 @@ export default function ExecutionPanel({
                             onClick={resetExecution}
                         >
                             <RotateCcw size={13} />
-                            Reset
+                            {t("Reset")}
                         </button>
                     </div>
                     <input
@@ -122,7 +122,7 @@ export default function ExecutionPanel({
                         </button>
                     </div>
                     <div className="execution-step-title">
-                        {currentSnapshot?.title}
+                        {t(currentSnapshot?.title ?? "")}
                     </div>
                 </>
             )}

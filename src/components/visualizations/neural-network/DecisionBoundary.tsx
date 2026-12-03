@@ -28,12 +28,11 @@ export default function DecisionBoundary({
                         {t("Learned decision boundary")}
                     </div>
                     <p className="analysis-description">
-                        The output changes as you move through the training
-                        history.
+                        {t("The output changes as you move through the training history.")}
                     </p>
                 </div>
                 <span className="phase-pill">
-                    {playing ? t("Training") : t("Paused")} · Epoch {epoch}
+                    {playing ? t("Training") : t("Paused")} · {t("Epoch")} {epoch}
                 </span>
             </div>
             <svg viewBox="0 0 480 480" className="w-full max-h-[620px] mt-3">
