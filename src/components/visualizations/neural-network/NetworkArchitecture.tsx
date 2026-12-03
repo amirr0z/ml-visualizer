@@ -1,6 +1,6 @@
 import type { Frame } from "@/lib/neural-network/types";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-export default function NetworkArchitecture({ frame }: { frame: Frame }) 
+export default function NetworkArchitecture({ frame }: { frame: Frame }) {
     const { t } = useLanguage();
     const layers = [2, ...frame.network.weights.map((l) => l.length)],
         width = Math.max(900, layers.length * 230),
