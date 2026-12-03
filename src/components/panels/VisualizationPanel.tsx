@@ -73,7 +73,7 @@ export default function VisualizationPanel({
                 <div>
                     <div className="panel-title">{t("Algorithm Workspace")}</div>
                     <div className="panel-description">
-                        {t(selectedDataset?.label ?? "")} · {t(algorithm)} · {samples}{" "}
+                        {t(selectedDataset?.label ?? "")} · {algorithm} · {samples}{" "}
                         {t("observations")}
                     </div>
                 </div>
@@ -172,7 +172,7 @@ export default function VisualizationPanel({
                                     algorithm === "C4.5") && (
                                     <div className="mt-5">
                                         <div className="analysis-card-title mb-3">
-                                            Constructed decision tree — step{" "}
+                                            {t("Constructed decision tree — step")}{" "}
                                             {currentStep + 1}
                                         </div>
                                         <DecisionTreeView
@@ -222,8 +222,7 @@ export default function VisualizationPanel({
                                     </div>
                                 ) : (
                                     <p className="empty-note">
-                                        No additional numeric details are
-                                        emitted for this step.
+                                        {t("No additional numeric details are emitted for this step.")}
                                     </p>
                                 )}
                             </div>
@@ -233,11 +232,10 @@ export default function VisualizationPanel({
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
-                                        {t("How")} {t(algorithm)} {t("works")}
+                                        {t("How")} <span dir="ltr">{algorithm}</span> {t("works")}
                                     </div>
                                     <div className="panel-description">
-                                        Algorithm overview and the reasoning
-                                        behind each stage.
+                                        {t("Algorithm overview and the reasoning behind each stage.")}
                                     </div>
                                 </div>
                                 <BookOpen
@@ -292,8 +290,7 @@ export default function VisualizationPanel({
                                         {t("Execution history")}
                                     </div>
                                     <div className="panel-description">
-                                        Select any recorded stage to inspect its
-                                        state and calculations.
+                                        {t("Select any recorded stage to inspect its state and calculations.")}
                                     </div>
                                 </div>
                                 <BarChart3

@@ -29,7 +29,7 @@ export default function AppSidebar({ sidebarOpen, algorithm, selectAlgorithm, se
           <div className="sidebar-label">{t("Algorithms")}</div>
           {groups.map((group) => <div key={group.name} className="algorithm-group">
             <div className="algorithm-group-title">{t(group.name)}</div>
-            {group.algorithms.map((name) => <button key={name} onClick={() => selectAlgorithm(name)} className={`algorithm-item ${algorithm === name ? "active" : ""}`}>{t(name)}</button>)}
+            {group.algorithms.map((name) => <button key={name} onClick={() => selectAlgorithm(name)} className={`algorithm-item ${algorithm === name ? "active" : ""}`}><span dir="ltr">{name}</span></button>)}
           </div>)}
         </div>
       </div>

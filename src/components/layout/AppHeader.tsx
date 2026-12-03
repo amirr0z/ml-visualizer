@@ -1,5 +1,5 @@
 "use client";
-import { PanelLeftClose, PanelLeft, Sun, Moon } from "lucide-react";
+import { PanelLeftClose, PanelLeft, Sun, Moon, Languages } from "lucide-react";
 import type { AlgorithmName } from "@/lib/algorithms/types";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 interface Props {
@@ -19,7 +19,7 @@ export default function AppHeader({ algorithm, sidebarOpen, setSidebarOpen, them
           {sidebarOpen ? <PanelLeftClose size={19} /> : <PanelLeft size={19} />}
         </button>
         <div className="min-w-0">
-          <div className="text-sm font-medium truncate">{t(algorithm)}</div>
+          <div dir="ltr" className="text-sm font-medium truncate">{algorithm}</div>
           <div className="text-[10px] mt-0.5" style={{ color: "var(--text-muted)" }}>{t("Interactive algorithm workspace")}</div>
         </div>
       </div>
@@ -27,8 +27,8 @@ export default function AppHeader({ algorithm, sidebarOpen, setSidebarOpen, them
         <div className="hidden sm:flex items-center gap-2 text-[11px] mr-2" style={{ color: "var(--text-muted)" }}>
           <span className="w-2 h-2 rounded-full bg-emerald-400" />{t("Browser environment")}
         </div>
-        <button className="language-button" onClick={() => setLanguage(language === "en" ? "fa" : "en")} aria-label={language === "en" ? "Switch to Persian" : "Switch to English"} title={language === "en" ? "فارسی" : "English"}>
-          {language === "en" ? "فا" : "EN"}
+        <button className="icon-button" onClick={() => setLanguage(language === "en" ? "fa" : "en")} aria-label={language === "en" ? "Switch to Persian" : "Switch to English"} title={language === "en" ? "فارسی" : "English"}>
+          <Languages size={19} />
         </button>
         <button className="icon-button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={t("Toggle theme")}>
           {mounted ? (theme === "dark" ? <Sun size={19} /> : <Moon size={19} />) : <Sun size={19} />}

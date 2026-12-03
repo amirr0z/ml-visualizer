@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 /* =========================================
@@ -1083,7 +1084,7 @@ input[type="range"] {
 
 /* Language direction and Farsi typography */
 html[lang="fa"] body {
-  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
 }
 html[dir="rtl"] .app-shell { direction: rtl; }
 html[dir="rtl"] .app-sidebar {
@@ -1109,18 +1110,6 @@ html[dir="rtl"] .analysis-card,
 html[dir="rtl"] .guide-card { text-align: right; }
 html[dir="rtl"] .icon-button,
 html[dir="rtl"] .execution-button { direction: ltr; }
-.language-button {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 650;
-  transition: background-color .15s ease, color .15s ease;
-}
-.language-button:hover { background: var(--panel-hover); color: var(--text-primary); }
 
 
 @media (max-width: 767px) {
