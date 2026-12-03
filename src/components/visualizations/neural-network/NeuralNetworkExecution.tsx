@@ -110,7 +110,7 @@ export default function NeuralNetworkExecution({
             >
                 {step === 0
                     ? t("Initialize weights and biases")
-                    : t("Epoch") + " " + step + ": " + t("forward propagation, loss calculation, backpropagation, and gradient descent")}
+                    : t("Epoch " + step + ": forward propagation, loss calculation, backpropagation, and gradient descent")}
             </div>
             {error && <p className="text-xs text-red-500">{error}</p>}
         </div>

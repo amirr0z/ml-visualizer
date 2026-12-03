@@ -214,7 +214,7 @@ export default function VisualizationPanel({
                                                 >
                                                     <span>{t(detail.name)}</span>
                                                     <strong>
-                                                        {detail.value}
+                                                        {t(detail.value)}
                                                     </strong>
                                                 </div>
                                             ),
@@ -330,8 +330,7 @@ export default function VisualizationPanel({
                                         {t("Model summary")}
                                     </div>
                                     <div className="panel-description">
-                                        Overall interpretation of this algorithm
-                                        run.
+                                        {t("Overall interpretation of this algorithm run.")}
                                     </div>
                                 </div>
                             </div>

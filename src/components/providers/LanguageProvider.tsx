@@ -7,7 +7,6 @@ type LanguageContextValue = { language: Language; setLanguage: (language: Langua
 const fa: Record<string, string> = {
   "Interactive algorithm workspace": "محیط تعاملی الگوریتم‌ها",
   "Interactive Learning": "یادگیری تعاملی",
-  "Parameters": "پارامترها",
   "initialization": "مقداردهی اولیه",
   "works": "عمل می‌کند",
   "observations": "مشاهده",
@@ -18,7 +17,6 @@ const fa: Record<string, string> = {
   "Initialization": "مقداردهی اولیه",
   "assignment": "تخصیص",
   "update": "به‌روزرسانی",
-  "prediction": "پیش‌بینی",
   "evaluation": "ارزیابی",
   "converged": "همگرا شده",
   "training": "آموزش",
@@ -35,10 +33,7 @@ const fa: Record<string, string> = {
   "Cyan: positive class": "فیروزه‌ای: کلاس مثبت",
   "Purple: negative class": "بنفش: کلاس منفی",
   "Learned decision boundary": "مرز تصمیم یادگرفته‌شده",
-  "The output changes as you move through the training history.": "با حرکت در تاریخچه آموزش، خروجی مدل تغییر می‌کند.",
   "Binary cross-entropy": "آنتروپی متقاطع دودویی",
-  "Activation function": "تابع فعال‌ساز",
-  "Hidden layer configuration": "تنظیم لایه‌های پنهان",
   "layers": "لایه",
   "Hidden layer": "لایه پنهان",
   "+ Add layer": "افزودن لایه",
@@ -129,7 +124,6 @@ const fa: Record<string, string> = {
   "Execution steps": "گام‌های اجرا",
   "Training data": "داده آموزش",
   "Current stage": "مرحله فعلی",
-  "points": "نقطه",
   "Blobs": "خوشه‌های گاوسی",
   "Moons": "ماه‌ها",
   "Circles": "دایره‌ها",
@@ -321,7 +315,6 @@ const fa: Record<string, string> = {
   "outputUnits": "واحدهای خروجی",
   "hiddenLayers": "لایه‌های پنهان",
   "inputFeatures": "ویژگی‌های ورودی",
-  "Overall interpretation of this algorithm run.": "تفسیر کلی نتیجه اجرای این الگوریتم.",
   "points": "نقطه",
   "Epoch ": "دوره ",
   "First step": "گام اول",
@@ -352,19 +345,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (language !== "fa") return value;
       const exact = fa[value];
       if (exact) return exact;
-      const ordinal = value.match(/^The (\\d+)(?:st|nd|rd|th) nearest observation is (.+)\\.$/);
+      const ordinal = value.match(/^The (\d+)(?:st|nd|rd|th) nearest observation is (.+)\\.$/);
       if (ordinal) return `نمونه ${ordinal[2]} نزدیک‌ترین نمونه در رتبه ${ordinal[1]} است.`;
-      const neighbor = value.match(/^Neighbor (\\d+)$/);
+      const neighbor = value.match(/^Neighbor (\d+)$/);
       if (neighbor) return `همسایه ${neighbor[1]}`;
-      const point = value.match(/^Point (\\d+), distance ([\\d.eE+-]+), class (-?\\d+)$/);
+      const point = value.match(/^Point (\d+), distance ([\d.eE+-]+), class (-?\d+)$/);
       if (point) return `نقطه ${point[1]}، فاصله ${point[2]}، کلاس ${point[3]}`;
-      const prior = value.match(/^Prior: ([\\d.eE+-]+)$/);
+      const prior = value.match(/^Prior: ([\d.eE+-]+)$/);
       if (prior) return `احتمال پیشین: ${prior[1]}`;
-      const posterior = value.match(/^Log posterior: ([\\d.eE+-]+)$/);
+      const posterior = value.match(/^Log posterior: ([\d.eE+-]+)$/);
       if (posterior) return `لگاریتم احتمال پسین: ${posterior[1]}`;
-      const classLabel = value.match(/^Class (-?\\d+)$/);
+      const classLabel = value.match(/^Class (-?\d+)$/);
       if (classLabel) return `کلاس ${classLabel[1]}`;
-      const epoch = value.match(/^Epoch (\\d+): (.+)$/);
+      const epoch = value.match(/^Epoch (\d+): (.+)$/);
       if (epoch) return `دوره ${epoch[1]}: ${fa[epoch[2]] ?? epoch[2]}`;
       return value;
     },
