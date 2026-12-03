@@ -337,7 +337,7 @@ const fa: Record<string, string> = {
   "Leaf prediction": "پیش‌بینی برگ",
   "Yes": "بله",
   "No": "خیر",
-  "Class": "کلاس",
+  
   "Training timeline": "خط زمان آموزش",
   "Activation function": "تابع فعال‌ساز",
   "Hidden layer configuration": "تنظیم لایه‌های پنهان",
