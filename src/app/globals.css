@@ -1122,9 +1122,9 @@ html[dir="rtl"] .execution-button { direction: ltr; }
 
 
 /* RTL layout corrections: preserve visual column and control order. */
-html[dir="rtl"] .workspace-upgraded {
+/* html[dir="rtl"] .workspace-upgraded {
   direction: ltr;
-}
+} */
 html[dir="rtl"] .workspace-controls,
 html[dir="rtl"] .visualization-scroll-area {
   direction: rtl;
