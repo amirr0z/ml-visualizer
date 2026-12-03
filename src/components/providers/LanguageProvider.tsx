@@ -345,6 +345,55 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (language !== "fa") return value;
       const exact = fa[value];
       if (exact) return exact;
+      const metricLabels: Record<string, string> = {
+        "training samples": "نمونه‌های آموزشی",
+        "testing samples": "نمونه‌های آزمون",
+        "query x": "مختصات X نمونه ورودی",
+        "query y": "مختصات Y نمونه ورودی",
+        "neighbors found": "تعداد همسایه‌های پیدا‌شده",
+        "distance": "فاصله",
+        "prediction": "پیش‌بینی",
+        "actual": "مقدار واقعی",
+        "correct": "پیش‌بینی درست",
+        "classes": "تعداد کلاس‌ها",
+        "mean x": "میانگین X",
+        "mean y": "میانگین Y",
+        "variance x": "واریانس X",
+        "variance y": "واریانس Y",
+        "test samples": "نمونه‌های آزمون",
+        "hinge loss": "زیان لولا",
+        "weight x": "وزن X",
+        "weight y": "وزن Y",
+        "accuracy": "دقت",
+        "margin": "حاشیه",
+        "weight norm": "هنجار بردار وزن",
+        "mse": "میانگین مربعات خطا",
+        "rsquared": "ضریب تعیین",
+        "slope": "شیب",
+        "intercept": "عرض از مبدأ",
+        "clusters": "تعداد خوشه‌ها",
+        "inertia": "اینرسی خوشه‌ها",
+        "iteration": "تکرار",
+        "changed points": "نقاط تغییرکرده",
+        "centroid movement": "میزان جابه‌جایی مراکز",
+        "eigenvalue1": "مقدار ویژه اول",
+        "eigenvalue2": "مقدار ویژه دوم",
+        "explained variance": "واریانس تبیین‌شده",
+        "explained variance2": "واریانس تبیین‌شده دوم",
+        "projected dimensions": "ابعاد پس از فرافکنی",
+        "original dimensions": "ابعاد اولیه",
+        "projection mean": "میانگین فرافکنی",
+        "covariance x x": "کوواریانس X با X",
+        "covariance y y": "کوواریانس Y با Y",
+        "depth": "عمق درخت",
+        "splits": "تعداد تقسیم‌ها",
+        "nodes": "تعداد گره‌ها",
+        "output units": "واحدهای خروجی",
+        "hidden layers": "لایه‌های پنهان",
+        "input features": "ویژگی‌های ورودی",
+      };
+      const metricLabel = metricLabels[value.toLowerCase()];
+      if (metricLabel) return metricLabel;
       const ordinal = value.match(/^The (\d+)(?:st|nd|rd|th) nearest observation is (.+)\.$/);
       if (ordinal) return `نمونه ${ordinal[2]} نزدیک‌ترین نمونه در رتبه ${ordinal[1]} است.`;
       const neighbor = value.match(/^Neighbor (\d+)$/);
