@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 
 type Language = "en" | "fa";
 type LanguageContextValue = { language: Language; setLanguage: (language: Language) => void; t: (value: string) => string };
@@ -349,42 +349,54 @@ const fa: Record<string, string> = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const LANGUAGE_STORAGE_KEY = "ml-visualizer-language";
+const LANGUAGE_CHANGE_EVENT = "ml-visualizer-language-change";
+let fallbackLanguage: Language = "en";
+
+function getLanguageSnapshot(): Language {
+  try {
+    return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === "fa" ? "fa" : "en";
+  } catch {
+    return fallbackLanguage;
+  }
+}
+
+function getServerLanguageSnapshot(): Language {
+  return "en";
+}
+
+function subscribeToLanguage(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(LANGUAGE_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(LANGUAGE_CHANGE_EVENT, onChange);
+  };
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-  const [preferenceLoaded, setPreferenceLoaded] = useState(false);
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot,
+  );
 
-  // Read the saved preference only after hydration so server and client render
-  // the same initial markup. Do not persist the default English value before
-  // the saved preference has been restored.
-  useEffect(() => {
+  const setLanguage = useCallback((nextLanguage: Language) => {
+    fallbackLanguage = nextLanguage;
     try {
-      const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (savedLanguage === "en" || savedLanguage === "fa") {
-        setLanguageState(savedLanguage);
-      }
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
     } catch {
-      // Storage may be unavailable in private or restricted browser contexts.
-    } finally {
-      setPreferenceLoaded(true);
+      // The preference remains active for this session if storage is blocked.
     }
+    window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
   }, []);
 
   useEffect(() => {
-    if (!preferenceLoaded) return;
-
     document.documentElement.lang = language;
     document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
-
-    try {
-      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-    } catch {
-      // The language toggle still works for this session if storage is blocked.
-    }
-  }, [language, preferenceLoaded]);
+  }, [language]);
   const value = useMemo<LanguageContextValue>(() => ({
     language,
-    setLanguage: setLanguageState,
+    setLanguage,
     t: (value: string) => {
       if (language !== "fa") return value;
       const exact = fa[value];
