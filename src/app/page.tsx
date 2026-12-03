@@ -9,7 +9,7 @@ import VisualizationPanel from "@/components/panels/VisualizationPanel";
 import { useAlgorithmWorkspace } from "@/hooks/useAlgorithmWorkspace";
 import { useMounted } from "@/hooks/useMounted";
 export default function Home() {
-    const { theme, setTheme } = useTheme();
+    const { resolvedTheme, setTheme } = useTheme();
     const mounted = useMounted();
     const w = useAlgorithmWorkspace();
     const networkResetKey = `${w.dataset}:${w.samples}:${w.noise}:${w.seed}`;
@@ -86,7 +86,7 @@ export default function Home() {
                     algorithm={w.algorithm}
                     sidebarOpen={w.sidebarOpen}
                     setSidebarOpen={w.setSidebarOpen}
-                    theme={theme}
+                    theme={resolvedTheme}
                     setTheme={setTheme}
                     mounted={mounted}
                 />

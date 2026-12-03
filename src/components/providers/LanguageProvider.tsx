@@ -7,6 +7,7 @@ type LanguageContextValue = { language: Language; setLanguage: (language: Langua
 const fa: Record<string, string> = {
   "Interactive algorithm workspace": "محیط تعاملی الگوریتم‌ها",
   "Parameters": "پارامترها",
+  "initialization": "مقداردهی اولیه",
   "works": "عمل می‌کند",
   "observations": "مشاهده",
   "samples": "نمونه",
@@ -173,13 +174,8 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
   useEffect(() => {
-    const saved = window.localStorage.getItem("ml-laboratory-language");
-    if (saved === "fa" || saved === "en") setLanguageState(saved);
-  }, []);
-  useEffect(() => {
     document.documentElement.lang = language === "fa" ? "fa" : "en";
     document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
-    window.localStorage.setItem("ml-laboratory-language", language);
   }, [language]);
   const value = useMemo<LanguageContextValue>(() => ({
     language,
