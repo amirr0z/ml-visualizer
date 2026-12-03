@@ -348,12 +348,40 @@ const fa: Record<string, string> = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const LANGUAGE_STORAGE_KEY = "ml-visualizer-language";
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
+  const [preferenceLoaded, setPreferenceLoaded] = useState(false);
+
+  // Read the saved preference only after hydration so server and client render
+  // the same initial markup. Do not persist the default English value before
+  // the saved preference has been restored.
   useEffect(() => {
-    document.documentElement.lang = language === "fa" ? "fa" : "en";
+    try {
+      const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      if (savedLanguage === "en" || savedLanguage === "fa") {
+        setLanguageState(savedLanguage);
+      }
+    } catch {
+      // Storage may be unavailable in private or restricted browser contexts.
+    } finally {
+      setPreferenceLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!preferenceLoaded) return;
+
+    document.documentElement.lang = language;
     document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
-  }, [language]);
+
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // The language toggle still works for this session if storage is blocked.
+    }
+  }, [language, preferenceLoaded]);
   const value = useMemo<LanguageContextValue>(() => ({
     language,
     setLanguage: setLanguageState,
