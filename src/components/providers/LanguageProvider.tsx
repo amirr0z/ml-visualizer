@@ -400,6 +400,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         "original dimensions": "ابعاد اولیه",
         "projection mean": "میانگین فرافکنی",
         "covariance x x": "کوواریانس X با X",
+        "covariance x y": "کوواریانس XY",
         "covariance y y": "کوواریانس Y با Y",
         "depth": "عمق درخت",
         "splits": "تعداد تقسیم‌ها",
