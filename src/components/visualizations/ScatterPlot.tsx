@@ -263,29 +263,39 @@ export default function ScatterPlot({
 
                     {/* Centroids */}
 
-                    {centroids.map((center) => (
-                        <motion.g initial={{ opacity: 0, scale: 0.65 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                            key={center.id}
-                            transform={`translate(${scale(center.x)}, ${yScale(center.y)})`}
-                        >
-                            <circle
-                                r="17"
-                                fill={COLORS[center.id % COLORS.length]}
-                                opacity="0.2"
-                            />
-                            <circle
-                                r="10"
-                                fill={COLORS[center.id % COLORS.length]}
-                                stroke="var(--text-primary)"
-                                strokeWidth="3"
-                            />
-                            <path
-                                d="M -5 0 H 5 M 0 -5 V 5"
-                                stroke="var(--text-primary)"
-                                strokeWidth="2"
-                            />
-                        </motion.g>
-                    ))}
+                    {centroids.map((center) => {
+                        const cx = scale(center.x);
+                        const cy = yScale(center.y);
+                        const transition = { type: "spring" as const, stiffness: 180, damping: 24 };
+                        return (
+                            <g key={center.id}>
+                                <motion.circle
+                                    initial={false}
+                                    animate={{ cx, cy }}
+                                    transition={transition}
+                                    r="17"
+                                    fill={COLORS[center.id % COLORS.length]}
+                                    opacity="0.2"
+                                />
+                                <motion.circle
+                                    initial={false}
+                                    animate={{ cx, cy }}
+                                    transition={transition}
+                                    r="10"
+                                    fill={COLORS[center.id % COLORS.length]}
+                                    stroke="var(--text-primary)"
+                                    strokeWidth="3"
+                                />
+                                <motion.path
+                                    initial={false}
+                                    animate={{ d: `M ${cx - 5} ${cy} H ${cx + 5} M ${cx} ${cy - 5} V ${cy + 5}` }}
+                                    transition={transition}
+                                    stroke="var(--text-primary)"
+                                    strokeWidth="2"
+                                />
+                            </g>
+                        );
+                    })}
 
                     <text
                         x={size / 2}
