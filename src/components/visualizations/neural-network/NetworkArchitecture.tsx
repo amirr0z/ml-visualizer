@@ -1,5 +1,6 @@
 import type { Frame } from "@/lib/neural-network/types";
-export default function NetworkArchitecture({ frame }: { frame: Frame }) {
+import { useLanguage } from "@/components/providers/LanguageProvider";
+export default function NetworkArchitecture({ frame }: { frame: Frame }) {\n    const { t } = useLanguage();
     const layers = [2, ...frame.network.weights.map((l) => l.length)],
         width = Math.max(900, layers.length * 230),
         height = Math.max(340, Math.max(...layers) * 76 + 100),
@@ -9,7 +10,7 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {
     return (
         <section className="analysis-card">
             <div className="analysis-card-title">
-                Network architecture and live weights
+                {t("Network architecture and live weights")}
             </div>
             <p className="analysis-description">
                 Connection labels and thickness represent the current weights
@@ -24,7 +25,7 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {
                     height={height}
                     viewBox={"0 0 " + width + " " + height}
                     role="img"
-                    aria-label="Scrollable neural network architecture"
+                    aria-label={t("Scrollable neural network architecture")}
                 >
                     {layers.slice(0, -1).map((count, l) => (
                         <g key={l}>
@@ -40,7 +41,7 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {
                                             y2 = yAt(l + 1, j);
                                         return (
                                             <g key={i + "-" + j}>
-                                                <title>{`Connection weight: ${w.toFixed(4)}`}</title>
+                                                <title>{t("Connection weight")}: {w.toFixed(4)}</title>
                                                 <line
                                                     x1={x1}
                                                     y1={y1}
@@ -108,11 +109,11 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {
                 </svg>
             </div>
             <div className="plot-meta">
-                <span style={{ color: "#22d3ee" }}>Cyan: positive weights</span>
+                <span style={{ color: "#22d3ee" }}>{t("Cyan: positive weights")}</span>
                 <span style={{ color: "#a78bfa" }}>
-                    Purple: negative weights
+                    {t("Purple: negative weights")}
                 </span>
-                <span>Epoch {frame.epoch}</span>
+                <span>{t("Epoch")} {frame.epoch}</span>
             </div>
         </section>
     );

@@ -1,6 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import type { DecisionTreeNode } from "@/lib/algorithms/types";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 type Positioned = {
     node: DecisionTreeNode;
@@ -26,7 +27,7 @@ export default function DecisionTreeView({
 }: {
     tree?: DecisionTreeNode;
 }) {
-    const layout = useMemo(() => {
+    const { t } = useLanguage();\n    const layout = useMemo(() => {
         if (!tree || typeof tree !== "object") {
             return { nodes: [] as Positioned[], width: 640, height: 180 };
         }
@@ -117,7 +118,7 @@ export default function DecisionTreeView({
 
     if (!tree)
         return (
-            <p className="empty-note">The tree has not been constructed yet.</p>
+            <p className="empty-note">{t("The tree has not been constructed yet.")}</p>
         );
 
     const byId = new Map(layout.nodes.map((node) => [node.id, node]));
@@ -132,7 +133,7 @@ export default function DecisionTreeView({
                 height={layout.height}
                 viewBox={`0 0 ${layout.width} ${layout.height}`}
                 role="img"
-                aria-label="Connected decision tree"
+                aria-label={t("Connected decision tree")}
             >
                 {layout.nodes
                     .filter((node) => node.parent)
@@ -162,7 +163,7 @@ export default function DecisionTreeView({
                                     textAnchor="middle"
                                     fill="var(--text-muted)"
                                 >
-                                    {node.branch}
+                                    {node.branch ? t(node.branch) : ""}
                                 </text>
                             </g>
                         );
@@ -207,7 +208,7 @@ export default function DecisionTreeView({
                                 fontSize="10"
                                 fill="var(--text-muted)"
                             >
-                                {split ? "Decision node" : "Leaf prediction"}
+                                {split ? t("Decision node") : t("Leaf prediction")}
                             </text>
                         </g>
                     );

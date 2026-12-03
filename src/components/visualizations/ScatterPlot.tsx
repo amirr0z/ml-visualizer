@@ -246,7 +246,7 @@ export default function ScatterPlot({
                                 opacity={highlighted ? 1 : 0.88}
                             >
                                 <title>
-                                    Point {point.id}
+                                    {t("Point")} {point.id}
                                     {"\n"}X: {point.x.toFixed(4)}
                                     {"\n"}Y: {point.y.toFixed(4)}
                                     {"\n"}Class: {point.label}
