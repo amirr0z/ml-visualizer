@@ -316,7 +316,7 @@ export default function VisualizationPanel({
                                             <small>{t(step.description)}</small>
                                         </span>
                                         <span className="history-phase">
-                                            {step.phase}
+                                            {t(step.phase)}
                                         </span>
                                     </button>
                                 ))}
