@@ -1,5 +1,6 @@
 "use client";
 import type { Activation, Frame } from "@/lib/neural-network/types";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 interface Props {
     activation: Activation;
     setActivation: (value: Activation) => void;
@@ -16,10 +17,11 @@ export default function NeuralNetworkControls({
     applyArchitecture,
     frame,
 }: Props) {
+    const { t } = useLanguage();
     return (
         <div className="space-y-4">
             <div>
-                <label className="control-label">Activation function</label>
+                <label className="control-label">{t("Activation function")}</label>
                 <select
                     className="control-select"
                     value={activation}
@@ -39,16 +41,16 @@ export default function NeuralNetworkControls({
             >
                 <div className="flex justify-between">
                     <span className="text-xs font-semibold">
-                        Hidden layer configuration
+                        {t("Hidden layer configuration")}
                     </span>
-                    <span className="text-[10px]">{sizes.length} layers</span>
+                    <span className="text-[10px]">{sizes.length} {t("layers")}</span>
                 </div>
                 {sizes.map((count, index) => (
                     <div
                         key={index}
                         className="flex items-center justify-between text-xs"
                     >
-                        <span>Hidden layer {index + 1}</span>
+                        <span>{t("Hidden layer")} {index + 1}</span>
                         <div className="flex items-center gap-2">
                             <button
                                 className="icon-button !w-7 !h-7 border"
@@ -94,7 +96,7 @@ export default function NeuralNetworkControls({
                             )
                         }
                     >
-                        + Add layer
+                        {t("+ Add layer")}
                     </button>
                     <button
                         className="text-button"
@@ -107,20 +109,20 @@ export default function NeuralNetworkControls({
                             )
                         }
                     >
-                        Remove last
+                        {t("Remove last")}
                     </button>
                 </div>
                 <button className="text-button" onClick={applyArchitecture}>
-                    Apply architecture
+                    {t("Apply architecture")}
                 </button>
             </div>
             <div className="grid grid-cols-2 gap-2">
                 <div className="metric-card">
-                    <div className="metric-label">Epoch</div>
+                    <div className="metric-label">{t("Epoch")}</div>
                     <div className="metric-value">{frame.epoch}</div>
                 </div>
                 <div className="metric-card">
-                    <div className="metric-label">Training loss</div>
+                    <div className="metric-label">{t("Training loss")}</div>
                     <div className="metric-value">{frame.loss.toFixed(5)}</div>
                 </div>
             </div>

@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { useMounted } from "@/hooks/useMounted";
 import type { DataPoint } from "@/lib/datasets/generateDataset";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type {
     Centroid,
     RegressionLine,
@@ -18,6 +19,7 @@ interface Props {
     regressionLine?: RegressionLine;
     decisionSplits?: DecisionSplit[];
     highlightedPointIds?: number[];
+    principalComponents?: { originX: number; originY: number; pc1: { x: number; y: number }; pc2: { x: number; y: number } };
 }
 
 const COLORS = [
@@ -40,8 +42,10 @@ export default function ScatterPlot({
     regressionLine,
     decisionSplits = [],
     highlightedPointIds = [],
+    principalComponents,
 }: Props) {
     const mounted = useMounted();
+    const { t } = useLanguage();
     const id = useId().replace(/:/g, "");
 
     const size = 1000;
@@ -77,7 +81,7 @@ export default function ScatterPlot({
             <div className="plot-container">
                 <div className="plot-heading">
                     <span>{title}</span>
-                    <span>{points.length} samples</span>
+                    <span>{points.length} {t("samples")}</span>
                 </div>
                 <div className="plot-stage" />
             </div>
@@ -88,7 +92,7 @@ export default function ScatterPlot({
         <div className="plot-container">
             <div className="plot-heading">
                 <span>{title}</span>
-                <span>{points.length} samples</span>
+                <span>{points.length} {t("samples")}</span>
             </div>
 
             <div className="plot-stage">
@@ -151,6 +155,31 @@ export default function ScatterPlot({
                             strokeWidth="4"
                             strokeLinecap="round"
                         />
+                    )}
+
+                    {principalComponents && (
+                        <g>
+                            <line
+                                x1={scale(principalComponents.originX - principalComponents.pc1.x * 1.25)}
+                                y1={yScale(principalComponents.originY - principalComponents.pc1.y * 1.25)}
+                                x2={scale(principalComponents.originX + principalComponents.pc1.x * 1.25)}
+                                y2={yScale(principalComponents.originY + principalComponents.pc1.y * 1.25)}
+                                stroke="#f97316"
+                                strokeWidth="5"
+                                strokeLinecap="round"
+                            />
+                            <line
+                                x1={scale(principalComponents.originX - principalComponents.pc2.x * 1.25)}
+                                y1={yScale(principalComponents.originY - principalComponents.pc2.y * 1.25)}
+                                x2={scale(principalComponents.originX + principalComponents.pc2.x * 1.25)}
+                                y2={yScale(principalComponents.originY + principalComponents.pc2.y * 1.25)}
+                                stroke="#a78bfa"
+                                strokeWidth="4"
+                                strokeDasharray="10 7"
+                                strokeLinecap="round"
+                            />
+                            <circle cx={scale(principalComponents.originX)} cy={yScale(principalComponents.originY)} r="7" fill="var(--text-primary)" />
+                        </g>
                     )}
 
                     {/* Decision tree splits */}
@@ -290,8 +319,8 @@ export default function ScatterPlot({
                             }}
                         />
                         {assignments
-                            ? `Cluster ${label + 1}`
-                            : `Class ${label}`}
+                            ? `${t("Cluster")} ${label + 1}`
+                            : `${t("Class")} ${label}`}
                     </div>
                 ))}
 

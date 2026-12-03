@@ -8,6 +8,7 @@ import {
     ChevronRight,
     SkipForward,
 } from "lucide-react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 interface Props {
     step: number;
     epochs: number;
@@ -30,23 +31,24 @@ export default function NeuralNetworkExecution({
     next,
     error,
 }: Props) {
+    const { t } = useLanguage();
     return (
         <div className="space-y-2">
             <div className="flex items-center justify-between">
                 <div>
-                    <div className="panel-title">Execution</div>
+                    <div className="panel-title">{t("Execution")}</div>
                     <div className="panel-description">
-                        Step {step + 1} of {epochs + 1} ·{" "}
+                        {t("Step")} {step + 1} / {epochs + 1} ·{" "}
                         {step === 0
-                            ? "Initialization"
+                            ? t("Initialization")
                             : playing
-                              ? "Training"
-                              : "Epoch " + step}
+                              ? t("Training")
+                              : t("Epoch") + " " + step}
                     </div>
                 </div>
                 <button className="text-button" onClick={reset}>
                     <RotateCcw size={13} />
-                    Reset
+                    {t("Reset")}
                 </button>
             </div>
             <input
@@ -102,10 +104,8 @@ export default function NeuralNetworkExecution({
                 className="execution-step-title"
                 title={
                     step === 0
-                        ? "Initialize weights and biases"
-                        : "Epoch " +
-                          step +
-                          ": forward propagation, loss calculation, backpropagation, and gradient descent"
+                        ? t("Initialize weights and biases")
+                        : t("Epoch") + " " + step + ": " + t("forward propagation, loss calculation, backpropagation, and gradient descent")
                 }
             >
                 {step === 0

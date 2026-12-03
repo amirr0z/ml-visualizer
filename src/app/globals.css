@@ -1079,3 +1079,45 @@ input[type="range"] {
 *::-webkit-scrollbar-corner {
   background: transparent !important;
 }
+
+
+/* Language direction and Farsi typography */
+html[lang="fa"] body {
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] .app-shell { direction: rtl; }
+html[dir="rtl"] .app-sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--border);
+}
+html[dir="rtl"] .algorithm-item { text-align: right; }
+html[dir="rtl"] .algorithm-item svg { margin-left: 0.75rem; margin-right: 0; }
+html[dir="rtl"] .workspace-upgraded { direction: rtl; }
+html[dir="rtl"] .control-label,
+html[dir="rtl"] .panel-header,
+html[dir="rtl"] .viz-section-heading,
+html[dir="rtl"] .detail-row { direction: rtl; }
+html[dir="rtl"] .detail-row strong { text-align: left; }
+html[dir="rtl"] .plot-container,
+html[dir="rtl"] .scatter-svg,
+html[dir="rtl"] .neural-network-plot,
+html[dir="rtl"] input[type="range"],
+html[dir="rtl"] code,
+html[dir="rtl"] pre { direction: ltr; }
+html[dir="rtl"] .dataset-option,
+html[dir="rtl"] .analysis-card,
+html[dir="rtl"] .guide-card { text-align: right; }
+html[dir="rtl"] .icon-button,
+html[dir="rtl"] .execution-button { direction: ltr; }
+.language-button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 650;
+  transition: background-color .15s ease, color .15s ease;
+}
+.language-button:hover { background: var(--panel-hover); color: var(--text-primary); }

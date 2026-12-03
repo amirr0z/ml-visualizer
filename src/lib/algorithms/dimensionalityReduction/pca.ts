@@ -50,7 +50,11 @@ export function runPCA(points: DataPoint[]): AlgorithmResult {
     vx /= norm;
     vy /= norm;
 
-    const explained = lambda1 + lambda2 > 0 ? lambda1 / (lambda1 + lambda2) : 0;
+    const totalVariance = lambda1 + lambda2;
+    const explained = totalVariance > 0 ? lambda1 / totalVariance : 0;
+    const explained2 = totalVariance > 0 ? lambda2 / totalVariance : 0;
+    const pc2x = -vy;
+    const pc2y = vx;
 
     snapshots.push(
         snapshot(
@@ -84,14 +88,17 @@ export function runPCA(points: DataPoint[]): AlgorithmResult {
             "Find the eigenvalues and eigenvectors of the covariance matrix. The first principal component has the largest eigenvalue.",
             {
                 equation: "Σv = λv",
-                regressionLine: {
-                    slope: Math.abs(vx) < 1e-12 ? Infinity : vy / vx,
-                    intercept: my - (vy / vx) * mx,
+                principalComponents: {
+                    originX: mx,
+                    originY: my,
+                    pc1: { x: vx, y: vy },
+                    pc2: { x: pc2x, y: pc2y },
                 },
                 metrics: {
                     eigenvalue1: lambda1,
                     eigenvalue2: lambda2,
                     explainedVariance: explained,
+                    explainedVariance2: explained2,
                 },
                 details: [
                     {
@@ -100,6 +107,9 @@ export function runPCA(points: DataPoint[]): AlgorithmResult {
                     },
                     { name: "Eigenvalue 1", value: lambda1.toFixed(4) },
                     { name: "Eigenvalue 2", value: lambda2.toFixed(4) },
+                    { name: "PC2", value: `(${pc2x.toFixed(4)}, ${pc2y.toFixed(4)})` },
+                    { name: "PC1 variance", value: `${(explained * 100).toFixed(2)}%` },
+                    { name: "PC2 variance", value: `${(explained2 * 100).toFixed(2)}%` },
                 ],
             },
         ),
@@ -113,6 +123,12 @@ export function runPCA(points: DataPoint[]): AlgorithmResult {
             "Project each centered observation onto the first principal component. This reduces the two-dimensional data to one dimension.",
             {
                 equation: "z = Xcentered · v₁",
+                principalComponents: {
+                    originX: mx,
+                    originY: my,
+                    pc1: { x: vx, y: vy },
+                    pc2: { x: pc2x, y: pc2y },
+                },
                 metrics: {
                     explainedVariance: explained,
                     projectedDimensions: 1,

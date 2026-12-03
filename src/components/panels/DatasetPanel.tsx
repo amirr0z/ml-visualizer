@@ -1,5 +1,6 @@
 "use client";
 import { Database, SlidersHorizontal, Shuffle } from "lucide-react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { datasets } from "@/lib/algorithms/catalog";
 import type {
     AlgorithmName,
@@ -39,23 +40,18 @@ export default function DatasetPanel({
     updateParameter,
     selectedDataset,
 }: Props) {
+    const { t } = useLanguage();
     return (
         <section className="panel control-panel">
             <div className="flex items-center justify-between mb-4">
                 <div>
-                    <div className="panel-title">Dataset Generator</div>
-                    <div className="panel-description">Synthetic 2D data</div>
+                    <div className="panel-title">{t("Dataset Generator")}</div>
+                    <div className="panel-description">{t("Synthetic 2D data")}</div>
                 </div>
                 <Database size={16} style={{ color: "var(--accent)" }} />
             </div>
             <div className="grid grid-cols-2 gap-2">
-                {datasets
-                    .filter(
-                        (item) =>
-                            item.name !== "linear-regression" ||
-                            algorithm === "Linear Regression",
-                    )
-                    .map((item) => (
+                {datasets.map((item) => (
                         <button
                             key={item.name}
                             onClick={() => {
@@ -65,10 +61,10 @@ export default function DatasetPanel({
                             className={`dataset-option ${dataset === item.name ? "active" : ""}`}
                         >
                             <div className="dataset-option-name">
-                                {item.label}
+                                {t(item.label)}
                             </div>
                             <div className="dataset-option-description">
-                                {item.description}
+                                {t(item.description)}
                             </div>
                         </button>
                     ))}
@@ -80,12 +76,12 @@ export default function DatasetPanel({
                         style={{ color: "var(--accent)" }}
                     />
                     <div className="text-xs font-semibold">
-                        Dataset Parameters
+                        {t("Dataset Parameters")}
                     </div>
                 </div>
                 <div className="mb-5">
                     <label className="control-label">
-                        <span>Number of samples</span>
+                        <span>{t("Number of samples")}</span>
                         <span className="control-value">{samples}</span>
                     </label>
                     <input
@@ -102,7 +98,7 @@ export default function DatasetPanel({
                 </div>
                 <div>
                     <label className="control-label">
-                        <span>Noise</span>
+                        <span>{t("Noise")}</span>
                         <span className="control-value">
                             {noise.toFixed(2)}
                         </span>
@@ -127,22 +123,20 @@ export default function DatasetPanel({
                     }}
                 >
                     <Shuffle size={14} />
-                    Regenerate samples
+                    {t("Regenerate samples")}
                 </button>
             </div>
             <div className="control-section">
                 <div className="text-xs font-semibold mb-4">
-                    {algorithm} Parameters
+                    {t(algorithm)} {t("Parameters")}
                 </div>
+                <div id="neural-network-controls-slot" className={algorithm === "Neural Network" ? "space-y-4" : "hidden"} />
                 {algorithm === "Neural Network" && (
                     <>
-                        <div
-                            id="neural-network-controls-slot"
-                            className="space-y-4"
-                        />
+                        
                         <div className="mt-4">
                             <label className="control-label">
-                                <span>Learning rate</span>
+                                <span>{t("Learning rate")}</span>
                                 <span className="control-value">
                                     {parameters.learningRate.toFixed(3)}
                                 </span>
@@ -163,7 +157,7 @@ export default function DatasetPanel({
                         </div>
                         <div className="mt-4">
                             <label className="control-label">
-                                <span>Training epochs</span>
+                                <span>{t("Training epochs")}</span>
                                 <span className="control-value">
                                     {parameters.epochs}
                                 </span>
@@ -187,7 +181,7 @@ export default function DatasetPanel({
                 {algorithm === "K-Means" && (
                     <>
                         <label className="control-label">
-                            <span>Number of clusters (K)</span>
+                            <span>{t("Number of clusters (K)")}</span>
                             <span className="control-value">
                                 {parameters.clusters}
                             </span>
@@ -206,7 +200,7 @@ export default function DatasetPanel({
                         />
                         <div className="mt-4">
                             <label className="control-label">
-                                Initialization
+                                {t("Initialization")}
                             </label>
                             <select
                                 className="control-select"
@@ -218,8 +212,8 @@ export default function DatasetPanel({
                                     )
                                 }
                             >
-                                <option value="random">Random</option>
-                                <option value="kmeans++">K-Means++</option>
+                                <option value="random">{t("Random")}</option>
+                                <option value="kmeans++">{t("K-Means++")}</option>
                             </select>
                         </div>
                     </>
@@ -227,7 +221,7 @@ export default function DatasetPanel({
                 {algorithm === "KNN" && (
                     <>
                         <label className="control-label">
-                            <span>Neighbors (K)</span>
+                            <span>{t("Neighbors (K)")}</span>
                             <span className="control-value">
                                 {parameters.neighbors}
                             </span>
@@ -249,7 +243,7 @@ export default function DatasetPanel({
                 {(algorithm === "CART" || algorithm === "C4.5") && (
                     <>
                         <label className="control-label">
-                            <span>Maximum tree depth</span>
+                            <span>{t("Maximum tree depth")}</span>
                             <span className="control-value">
                                 {parameters.maxDepth}
                             </span>
@@ -279,7 +273,7 @@ export default function DatasetPanel({
                         <input
                             type="range"
                             min="0.001"
-                            max="0.1"
+                            max="1"
                             step="0.001"
                             value={parameters.learningRate}
                             onChange={(e) =>
@@ -315,7 +309,7 @@ export default function DatasetPanel({
                 {algorithm === "SVM" && (
                     <div className="mt-4">
                         <label className="control-label">
-                            <span>Regularization (λ)</span>
+                            <span>{t("Regularization (λ)")}</span>
                             <span className="control-value">
                                 {parameters.regularization.toFixed(3)}
                             </span>
@@ -338,15 +332,15 @@ export default function DatasetPanel({
             </div>
             <div className="control-section">
                 <div className="text-xs font-semibold mb-3">
-                    Dataset Information
+                    {t("Dataset Information")}
                 </div>
                 {(
                     [
-                        ["Dataset", selectedDataset?.label ?? dataset],
-                        ["Samples", samples],
-                        ["Features", 2],
-                        ["Noise", noise.toFixed(2)],
-                        ["Seed", seed],
+                        [t("Dataset"), t(selectedDataset?.label ?? dataset)],
+                        [t("Samples"), samples],
+                        [t("Features"), 2],
+                        [t("Noise"), noise.toFixed(2)],
+                        [t("Seed"), seed],
                     ] as const
                 ).map(([label, value]) => (
                     <div

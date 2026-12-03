@@ -17,6 +17,7 @@ import type {
 } from "@/lib/algorithms/types";
 import type { DataPoint, DatasetName } from "@/lib/datasets/generateDataset";
 import NeuralNetworkPlayground from "@/components/visualizations/NeuralNetworkPlayground";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 type DatasetMeta = { name: DatasetName; label: string; description: string };
 interface Props {
     selectedDataset?: DatasetMeta;
@@ -65,19 +66,20 @@ export default function VisualizationPanel({
     epochs,
     resetKey,
 }: Props) {
+    const { t } = useLanguage();
     return (
         <section className="panel visualization-panel visualization-scroll-area">
             <div className="panel-header">
                 <div>
-                    <div className="panel-title">Algorithm Workspace</div>
+                    <div className="panel-title">{t("Algorithm Workspace")}</div>
                     <div className="panel-description">
-                        {selectedDataset?.label} · {algorithm} · {samples}{" "}
-                        observations
+                        {t(selectedDataset?.label ?? "")} · {t(algorithm)} · {samples}{" "}
+                        {t("observations")}
                     </div>
                 </div>
                 <span className="workspace-status">
                     <Activity size={13} />
-                    {currentSnapshot?.phase ?? "Ready"}
+                    {t(currentSnapshot?.phase ?? "Ready")}
                 </span>
             </div>
             <div className="visualization-scroll-content">
@@ -95,11 +97,10 @@ export default function VisualizationPanel({
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
-                                        Data visualization
+                                        {t("Data visualization")}
                                     </div>
                                     <div className="panel-description">
-                                        Observe how the selected algorithm
-                                        changes the data representation.
+                                        {t("Observe how the selected algorithm changes the data representation.")}
                                     </div>
                                 </div>
                                 <button
@@ -110,7 +111,7 @@ export default function VisualizationPanel({
                                     }}
                                 >
                                     <Shuffle size={13} />
-                                    Regenerate
+                                    {t("Regenerate")}
                                 </button>
                             </div>
                             <div className="viz-plot-wrap">
@@ -128,17 +129,18 @@ export default function VisualizationPanel({
                                     highlightedPointIds={
                                         currentSnapshot?.highlightedPointIds
                                     }
-                                    title={selectedDataset?.label}
+                                    title={t(selectedDataset?.label ?? "")}
+                                    principalComponents={currentSnapshot?.principalComponents}
                                 />
                             </div>
                             <div className="plot-meta">
-                                <span>{samples} samples</span>
-                                <span>2 features</span>
+                                <span>{samples} {t("samples")}</span>
+                                <span>2 {t("features")}</span>
                                 <span>Seed {seed}</span>
                                 <span>
                                     {showLabels
-                                        ? "Supervised labels visible"
-                                        : "Unsupervised view"}
+                                        ? t("Supervised labels visible")
+                                        : t("Unsupervised view")}
                                 </span>
                             </div>
                         </section>
@@ -147,25 +149,24 @@ export default function VisualizationPanel({
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
-                                        Current step analysis
+                                        {t("Current step analysis")}
                                     </div>
                                     <div className="panel-description">
-                                        Detailed explanation synchronized with
-                                        the execution controls.
+                                        {t("Detailed explanation synchronized with the execution controls.")}
                                     </div>
                                 </div>
                                 <span className="phase-pill">
-                                    {currentSnapshot?.phase ?? "Ready"}
+                                    {t(currentSnapshot?.phase ?? "Ready")}
                                 </span>
                             </div>
                             <div className="analysis-card">
                                 <div className="analysis-card-title">
-                                    {currentSnapshot?.title ??
-                                        "Ready to execute"}
+                                    {t(currentSnapshot?.title ??
+                                        "Ready to execute")}
                                 </div>
                                 <p className="analysis-description">
-                                    {currentSnapshot?.description ??
-                                        result.summary}
+                                    {t(currentSnapshot?.description ??
+                                        result.summary)}
                                 </p>
                                 {(algorithm === "CART" ||
                                     algorithm === "C4.5") && (
@@ -181,7 +182,7 @@ export default function VisualizationPanel({
                                 )}
                                 {currentSnapshot?.equation && (
                                     <div className="equation-block">
-                                        <span>Mathematical expression</span>
+                                        <span>{t("Mathematical expression")}</span>
                                         <code>{currentSnapshot.equation}</code>
                                     </div>
                                 )}
@@ -191,11 +192,11 @@ export default function VisualizationPanel({
                                     ).map(([key, value]) => (
                                         <div className="metric-card" key={key}>
                                             <div className="metric-label">
-                                                {key
+                                                {t(key
                                                     .replace(/([A-Z])/g, " $1")
                                                     .replace(/^./, (c) =>
                                                         c.toUpperCase(),
-                                                    )}
+                                                    ))}
                                             </div>
                                             <div className="metric-value">
                                                 {formatMetric(value)}
@@ -211,7 +212,7 @@ export default function VisualizationPanel({
                                                     className="detail-row"
                                                     key={index}
                                                 >
-                                                    <span>{detail.name}</span>
+                                                    <span>{t(detail.name)}</span>
                                                     <strong>
                                                         {detail.value}
                                                     </strong>
@@ -232,7 +233,7 @@ export default function VisualizationPanel({
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
-                                        How {algorithm} works
+                                        {t("How")} {t(algorithm)} {t("works")}
                                     </div>
                                     <div className="panel-description">
                                         Algorithm overview and the reasoning
@@ -248,20 +249,20 @@ export default function VisualizationPanel({
                                 <div className="guide-card guide-wide">
                                     <div className="guide-card-heading">
                                         <Info size={15} />
-                                        Core idea
+                                        {t("Core idea")}
                                     </div>
-                                    <p>{guide.idea}</p>
+                                    <p>{t(guide.idea)}</p>
                                 </div>
                                 <div className="guide-card">
                                     <div className="guide-card-heading">
                                         <GitBranch size={15} />
-                                        Algorithm workflow
+                                        {t("Algorithm workflow")}
                                     </div>
                                     <ol className="guide-list">
                                         {guide.mechanics.map((item, i) => (
                                             <li key={i}>
                                                 <span>{i + 1}</span>
-                                                {item}
+                                                {t(item)}
                                             </li>
                                         ))}
                                     </ol>
@@ -269,16 +270,16 @@ export default function VisualizationPanel({
                                 <div className="guide-card">
                                     <div className="guide-card-heading">
                                         <Calculator size={15} />
-                                        Assumptions & interpretation
+                                        {t("Assumptions & interpretation")}
                                     </div>
                                     <ul className="guide-bullets">
                                         {guide.assumptions.map((item) => (
-                                            <li key={item}>{item}</li>
+                                            <li key={item}>{t(item)}</li>
                                         ))}
                                     </ul>
                                     <div className="complexity-note">
-                                        <strong>Computational note</strong>
-                                        <p>{guide.complexity}</p>
+                                        <strong>{t("Computational note")}</strong>
+                                        <p>{t(guide.complexity)}</p>
                                     </div>
                                 </div>
                             </div>
@@ -288,7 +289,7 @@ export default function VisualizationPanel({
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
-                                        Execution history
+                                        {t("Execution history")}
                                     </div>
                                     <div className="panel-description">
                                         Select any recorded stage to inspect its
@@ -314,8 +315,8 @@ export default function VisualizationPanel({
                                             {String(index + 1).padStart(2, "0")}
                                         </span>
                                         <span className="history-copy">
-                                            <strong>{step.title}</strong>
-                                            <small>{step.description}</small>
+                                            <strong>{t(step.title)}</strong>
+                                            <small>{t(step.description)}</small>
                                         </span>
                                         <span className="history-phase">
                                             {step.phase}
@@ -329,7 +330,7 @@ export default function VisualizationPanel({
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
-                                        Model summary
+                                        {t("Model summary")}
                                     </div>
                                     <div className="panel-description">
                                         Overall interpretation of this algorithm
@@ -341,19 +342,19 @@ export default function VisualizationPanel({
                                 <p>{result.summary}</p>
                                 <div className="summary-stats">
                                     <div>
-                                        <span>Algorithm</span>
+                                        <span>{t("Algorithm")}</span>
                                         <strong>{algorithm}</strong>
                                     </div>
                                     <div>
-                                        <span>Execution steps</span>
+                                        <span>{t("Execution steps")}</span>
                                         <strong>{totalSteps}</strong>
                                     </div>
                                     <div>
-                                        <span>Training data</span>
+                                        <span>{t("Training data")}</span>
                                         <strong>{samples} points</strong>
                                     </div>
                                     <div>
-                                        <span>Current stage</span>
+                                        <span>{t("Current stage")}</span>
                                         <strong>
                                             {currentStep + 1} / {totalSteps}
                                         </strong>

@@ -68,8 +68,6 @@ export function useAlgorithmWorkspace() {
         const next = value as AlgorithmName;
         setAlgorithm(next);
         if (next === "Linear Regression") setDataset("linear-regression");
-        else if (next === "Neural Network") setDataset("xor");
-        else if (dataset === "linear-regression") setDataset("blobs");
         resetExecution();
     }
     function togglePlay() {

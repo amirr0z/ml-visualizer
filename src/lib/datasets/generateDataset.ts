@@ -189,7 +189,7 @@ export function generateDataset(config: DatasetConfig): Dataset {
         for (let i = 0; i < safeSamples; i++) {
             const x = random() * 2 - 1;
             const y = 0.72 * x + 0.18 + gaussian(random) * safeNoise;
-            points.push({ id: points.length, x, y, label: 0 });
+            points.push({ id: points.length, x, y, label: y > 0.18 ? 1 : 0 });
         }
     }
 

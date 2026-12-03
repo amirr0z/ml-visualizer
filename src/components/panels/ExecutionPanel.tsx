@@ -9,6 +9,7 @@ import {
     SkipForward,
 } from "lucide-react";
 import type { AlgorithmName, AlgorithmSnapshot } from "@/lib/algorithms/types";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 interface Props {
     algorithm: AlgorithmName;
     currentStep: number;
@@ -31,18 +32,18 @@ export default function ExecutionPanel({
     playing,
     togglePlay,
 }: Props) {
+    const { t } = useLanguage();
     return (
         <section className="panel execution-panel execution-fixed">
-            {algorithm === "Neural Network" ? (
-                <div id="neural-network-execution-slot" />
-            ) : (
+            <div id="neural-network-execution-slot" className={algorithm === "Neural Network" ? "" : "hidden"} />
+            {algorithm !== "Neural Network" ? (
                 <>
                     <div className="flex items-center justify-between gap-2">
                         <div>
-                            <div className="panel-title">Execution</div>
+                            <div className="panel-title">{t("Execution")}</div>
                             <div className="panel-description">
-                                Step {currentStep + 1} of {totalSteps} ·{" "}
-                                {currentSnapshot?.phase ?? "Ready"}
+                                {t("Step")} {currentStep + 1} / {totalSteps} ·{" "}
+                                {t(currentSnapshot?.phase ?? "Ready")}
                             </div>
                         </div>
                         <button

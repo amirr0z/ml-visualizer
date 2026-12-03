@@ -58,6 +58,7 @@ export interface AlgorithmSnapshot {
     centroids?: Centroid[];
 
     regressionLine?: RegressionLine;
+    principalComponents?: { originX: number; originY: number; pc1: { x: number; y: number }; pc2: { x: number; y: number } };
 
     decisionSplits?: DecisionSplit[];
     tree?: DecisionTreeNode;

@@ -1,4 +1,5 @@
 import type { DataPoint } from "@/lib/datasets/generateDataset";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 interface Cell {
     x: number;
     y: number;
@@ -18,12 +19,13 @@ export default function DecisionBoundary({
     playing,
     epoch,
 }: Props) {
+    const { t } = useLanguage();
     return (
         <section className="analysis-card">
             <div className="flex justify-between gap-3">
                 <div>
                     <div className="analysis-card-title">
-                        Learned decision boundary
+                        {t("Learned decision boundary")}
                     </div>
                     <p className="analysis-description">
                         The output changes as you move through the training
@@ -31,7 +33,7 @@ export default function DecisionBoundary({
                     </p>
                 </div>
                 <span className="phase-pill">
-                    {playing ? "Training" : "Paused"} · Epoch {epoch}
+                    {playing ? t("Training") : t("Paused")} · Epoch {epoch}
                 </span>
             </div>
             <svg viewBox="0 0 480 480" className="w-full max-h-[620px] mt-3">
@@ -66,9 +68,9 @@ export default function DecisionBoundary({
                 ))}
             </svg>
             <div className="plot-meta">
-                <span style={{ color: "#22d3ee" }}>Cyan: positive class</span>
-                <span style={{ color: "#a78bfa" }}>Purple: negative class</span>
-                <span>Binary cross-entropy</span>
+                <span style={{ color: "#22d3ee" }}>{t("Cyan: positive class")}</span>
+                <span style={{ color: "#a78bfa" }}>{t("Purple: negative class")}</span>
+                <span>{t("Binary cross-entropy")}</span>
             </div>
         </section>
     );
