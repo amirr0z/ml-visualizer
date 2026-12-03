@@ -27,7 +27,8 @@ export default function DecisionTreeView({
 }: {
     tree?: DecisionTreeNode;
 }) {
-    const { t } = useLanguage();\n    const layout = useMemo(() => {
+    const { t } = useLanguage();
+    const layout = useMemo(() => {
         if (!tree || typeof tree !== "object") {
             return { nodes: [] as Positioned[], width: 640, height: 180 };
         }
@@ -199,7 +200,7 @@ export default function DecisionTreeView({
                             >
                                 {split
                                     ? `${node.node.feature!.toUpperCase()} ≤ ${node.node.threshold!.toFixed(3)}?`
-                                    : `Class ${prediction}`}
+                                    : `${t("Class")} ${prediction}`}
                             </text>
                             <text
                                 x={node.x}

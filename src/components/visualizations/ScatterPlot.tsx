@@ -249,9 +249,9 @@ export default function ScatterPlot({
                                     {t("Point")} {point.id}
                                     {"\n"}X: {point.x.toFixed(4)}
                                     {"\n"}Y: {point.y.toFixed(4)}
-                                    {"\n"}Class: {point.label}
+                                    {"\n"}{t("Class")}: {point.label}
                                     {cluster !== undefined
-                                        ? `\nCluster: ${cluster + 1}`
+                                        ? `\n${t("Cluster")}: ${cluster + 1}`
                                         : ""}
                                 </title>
                             </circle>
@@ -291,7 +291,7 @@ export default function ScatterPlot({
                         fontSize="14"
                         textAnchor="middle"
                     >
-                        Feature 1
+                        {t("Feature 1")}
                     </text>
 
                     <text
@@ -302,7 +302,7 @@ export default function ScatterPlot({
                         textAnchor="middle"
                         transform={`rotate(-90 18 ${size / 2})`}
                     >
-                        Feature 2
+                        {t("Feature 2")}
                     </text>
                 </svg>
             </div>

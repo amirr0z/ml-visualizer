@@ -1,6 +1,7 @@
 import type { Frame } from "@/lib/neural-network/types";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-export default function NetworkArchitecture({ frame }: { frame: Frame }) {\n    const { t } = useLanguage();
+export default function NetworkArchitecture({ frame }: { frame: Frame }) 
+    const { t } = useLanguage();
     const layers = [2, ...frame.network.weights.map((l) => l.length)],
         width = Math.max(900, layers.length * 230),
         height = Math.max(340, Math.max(...layers) * 76 + 100),
@@ -13,8 +14,7 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {\n    
                 {t("Network architecture and live weights")}
             </div>
             <p className="analysis-description">
-                Connection labels and thickness represent the current weights
-                and update at every epoch.
+                {t("Connection labels and thickness represent the current weights and update at every epoch.")}
             </p>
             <div
                 className="overflow-auto rounded-lg mt-3"
@@ -78,10 +78,10 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {\n    
                                 fill="var(--text-muted)"
                             >
                                 {l === 0
-                                    ? "Input"
+                                    ? t("Input")
                                     : l === layers.length - 1
-                                      ? "Output"
-                                      : "Hidden " + l}
+                                      ? t("Output")
+                                      : t("Hidden") + " " + l}
                             </text>
                             {Array.from({ length: count }, (_, i) => (
                                 <g key={i}>
