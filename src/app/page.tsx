@@ -8,6 +8,7 @@ import ExecutionPanel from "@/components/panels/ExecutionPanel";
 import VisualizationPanel from "@/components/panels/VisualizationPanel";
 import { useAlgorithmWorkspace } from "@/hooks/useAlgorithmWorkspace";
 import { useMounted } from "@/hooks/useMounted";
+import { motion } from "motion/react";
 export default function Home() {
     const { resolvedTheme, setTheme } = useTheme();
     const mounted = useMounted();
@@ -67,7 +68,7 @@ export default function Home() {
         />
     );
     return (
-        <main className="app-shell">
+        <motion.main className="app-shell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
             {w.sidebarOpen && (
                 <button
                     className="sidebar-backdrop"
@@ -97,6 +98,6 @@ export default function Home() {
                     />
                 </div>
             </section>
-        </main>
+        </motion.main>
     );
 }

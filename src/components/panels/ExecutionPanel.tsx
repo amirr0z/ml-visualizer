@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { AlgorithmName, AlgorithmSnapshot } from "@/lib/algorithms/types";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { AnimatePresence, motion } from "motion/react";
 interface Props {
     algorithm: AlgorithmName;
     currentStep: number;
@@ -34,7 +35,7 @@ export default function ExecutionPanel({
 }: Props) {
     const { t } = useLanguage();
     return (
-        <section className="panel execution-panel execution-fixed">
+        <motion.section className="panel execution-panel execution-fixed" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.18 }}>
             <div id="neural-network-execution-slot" className={algorithm === "Neural Network" ? "" : "hidden"} />
             {algorithm !== "Neural Network" && (
                 <>
@@ -121,11 +122,9 @@ export default function ExecutionPanel({
                             <SkipForward size={16} />
                         </button>
                     </div>
-                    <div className="execution-step-title">
-                        {t(currentSnapshot?.title ?? "")}
-                    </div>
+                    <AnimatePresence mode="wait" initial={false}><motion.div key={currentStep} className="execution-step-title" initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }}>{t(currentSnapshot?.title ?? "")}</motion.div></AnimatePresence>
                 </>
             )}
-        </section>
+        </motion.section>
     );
 }

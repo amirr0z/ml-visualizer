@@ -1,5 +1,6 @@
 "use client";
 import { useMemo } from "react";
+import { motion } from "motion/react";
 import type { DecisionTreeNode } from "@/lib/algorithms/types";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
@@ -148,8 +149,8 @@ export default function DecisionTreeView({
                         )
                             return null;
                         return (
-                            <g key={node.id}>
-                                <line
+                            <motion.g key={node.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.28 }}>
+                                <motion.line initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.42 }}
                                     x1={parent.x}
                                     y1={parent.y + 27}
                                     x2={node.x}
@@ -166,7 +167,7 @@ export default function DecisionTreeView({
                                 >
                                     {node.branch ? t(node.branch) : ""}
                                 </text>
-                            </g>
+                            </motion.g>
                         );
                     })}
                 {layout.nodes.map((node) => {
@@ -175,7 +176,7 @@ export default function DecisionTreeView({
                         ? node.node.prediction
                         : 0;
                     return (
-                        <g key={node.id}>
+                        <motion.g key={node.id} initial={{ opacity: 0, y: 9, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3, delay: Math.min(layout.nodes.findIndex((entry) => entry.id === node.id) * 0.035, 0.28) }}>
                             <rect
                                 x={node.x - 54}
                                 y={node.y - 26}
@@ -211,7 +212,7 @@ export default function DecisionTreeView({
                             >
                                 {split ? t("Decision node") : t("Leaf prediction")}
                             </text>
-                        </g>
+                        </motion.g>
                     );
                 })}
             </svg>

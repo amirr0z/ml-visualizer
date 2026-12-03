@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import type { Frame } from "@/lib/neural-network/types";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 export default function TrainingSummary({
@@ -16,7 +17,7 @@ export default function TrainingSummary({
             0,
         ) + frame.network.biases.reduce((s, l) => s + l.length, 0);
     return (
-        <section className="analysis-card">
+        <motion.section className="analysis-card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32 }}>
             <div className="analysis-card-title">{t("Current training step")}</div>
             <p className="analysis-description">
                 {step === 0
@@ -35,6 +36,6 @@ export default function TrainingSummary({
                     <div className="metric-value">{parameterCount}</div>
                 </div>
             </div>
-        </section>
+        </motion.section>
     );
 }

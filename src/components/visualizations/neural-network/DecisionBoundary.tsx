@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import type { DataPoint } from "@/lib/datasets/generateDataset";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 interface Cell {
@@ -43,6 +44,7 @@ export default function DecisionBoundary({
                     height="360"
                     fill="var(--plot-bg)"
                 />
+                <motion.g key={`boundary-${epoch}`} initial={{ opacity: 0.15 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
                 {grid.map((c, i) => (
                     <rect
                         key={i}
@@ -54,6 +56,8 @@ export default function DecisionBoundary({
                         opacity={0.28 + Math.abs(c.v - 0.5) * 1.1}
                     />
                 ))}
+                </motion.g>
+                <motion.g key={`samples-${epoch}`} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }}>
                 {points.map((p) => (
                     <circle
                         key={p.id}
@@ -65,6 +69,7 @@ export default function DecisionBoundary({
                         strokeWidth="1.8"
                     />
                 ))}
+                </motion.g>
             </svg>
             <div className="plot-meta">
                 <span style={{ color: "#22d3ee" }}>{t("Cyan: positive class")}</span>

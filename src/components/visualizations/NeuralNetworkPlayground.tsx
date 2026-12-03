@@ -1,5 +1,6 @@
 "use client";
 import { createPortal } from "react-dom";
+import { motion } from "motion/react";
 import type { DataPoint } from "@/lib/datasets/generateDataset";
 import { useMounted } from "@/hooks/useMounted";
 import { useNeuralNetwork } from "@/hooks/useNeuralNetwork";
@@ -63,7 +64,7 @@ export default function NeuralNetworkPlayground({
                     execution,
                     document.getElementById("neural-network-execution-slot")!,
                 )}
-            <div className="space-y-5">
+            <motion.div className="space-y-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
                 <NetworkArchitecture frame={nn.frame} />
                 <DecisionBoundary
                     grid={nn.grid}
@@ -77,7 +78,7 @@ export default function NeuralNetworkPlayground({
                     step={nn.step}
                     pointCount={points.length}
                 />
-            </div>
+            </motion.div>
         </>
     );
 }

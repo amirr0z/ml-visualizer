@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { motion } from "motion/react";
 import { useMounted } from "@/hooks/useMounted";
 import type { DataPoint } from "@/lib/datasets/generateDataset";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -96,7 +97,7 @@ export default function ScatterPlot({
             </div>
 
             <div className="plot-stage">
-                <svg
+                <motion.svg initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45 }} style={{ transformOrigin: "center" }}
                     viewBox={`0 0 ${size} ${size}`}
                     preserveAspectRatio="xMidYMid meet"
                     className="scatter-svg"
@@ -146,7 +147,7 @@ export default function ScatterPlot({
                     {/* Regression / SVM line */}
 
                     {hasLine && (
-                        <line
+                        <motion.line initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 0.55 }}
                             x1={scale(min)}
                             y1={yScale(lineY1)}
                             x2={scale(max)}
@@ -216,6 +217,7 @@ export default function ScatterPlot({
 
                     {/* Data points */}
 
+                    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.08 }}>
                     {points.map((point) => {
                         const cluster = assignments?.[point.id];
 
@@ -257,11 +259,12 @@ export default function ScatterPlot({
                             </circle>
                         );
                     })}
+                    </motion.g>
 
                     {/* Centroids */}
 
                     {centroids.map((center) => (
-                        <g
+                        <motion.g initial={{ opacity: 0, scale: 0.65 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}
                             key={center.id}
                             transform={`translate(${scale(center.x)}, ${yScale(center.y)})`}
                         >
@@ -281,7 +284,7 @@ export default function ScatterPlot({
                                 stroke="var(--text-primary)"
                                 strokeWidth="2"
                             />
-                        </g>
+                        </motion.g>
                     ))}
 
                     <text
@@ -304,7 +307,7 @@ export default function ScatterPlot({
                     >
                         {t("Feature 2")}
                     </text>
-                </svg>
+                </motion.svg>
             </div>
 
             {/* Legend */}

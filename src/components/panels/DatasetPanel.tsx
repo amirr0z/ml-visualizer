@@ -1,5 +1,6 @@
 "use client";
 import { Database, SlidersHorizontal, Shuffle } from "lucide-react";
+import { motion } from "motion/react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { datasets } from "@/lib/algorithms/catalog";
 import type {
@@ -42,7 +43,7 @@ export default function DatasetPanel({
 }: Props) {
     const { t } = useLanguage();
     return (
-        <section className="panel control-panel">
+        <motion.section className="panel control-panel" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0.12 }}>
             <div className="flex items-center justify-between mb-4">
                 <div>
                     <div className="panel-title">{t("Dataset Generator")}</div>
@@ -51,9 +52,10 @@ export default function DatasetPanel({
                 <Database size={16} style={{ color: "var(--accent)" }} />
             </div>
             <div className="grid grid-cols-2 gap-2">
-                {datasets.map((item) => (
-                        <button
+                {datasets.map((item, index) => (
+                        <motion.button
                             key={item.name}
+                            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.24, delay: Math.min(index * 0.025, 0.2) }}
                             onClick={() => {
                                 setDataset(item.name);
                                 resetExecution();
@@ -66,7 +68,7 @@ export default function DatasetPanel({
                             <div className="dataset-option-description">
                                 {t(item.description)}
                             </div>
-                        </button>
+                        </motion.button>
                     ))}
             </div>
             <div className="control-section">
@@ -355,6 +357,6 @@ export default function DatasetPanel({
                     </div>
                 ))}
             </div>
-        </section>
+        </motion.section>
     );
 }

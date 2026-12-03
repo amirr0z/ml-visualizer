@@ -18,6 +18,7 @@ import type {
 import type { DataPoint, DatasetName } from "@/lib/datasets/generateDataset";
 import NeuralNetworkPlayground from "@/components/visualizations/NeuralNetworkPlayground";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { motion } from "motion/react";
 type DatasetMeta = { name: DatasetName; label: string; description: string };
 interface Props {
     selectedDataset?: DatasetMeta;
@@ -68,7 +69,7 @@ export default function VisualizationPanel({
 }: Props) {
     const { t } = useLanguage();
     return (
-        <section className="panel visualization-panel visualization-scroll-area">
+        <motion.section className="panel visualization-panel visualization-scroll-area" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
             <div className="panel-header">
                 <div>
                     <div className="panel-title">{t("Algorithm Workspace")}</div>
@@ -93,7 +94,7 @@ export default function VisualizationPanel({
                     />
                 ) : (
                     <>
-                        <section className="viz-section">
+                        <motion.section className="viz-section" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.42 }}>
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
@@ -143,9 +144,9 @@ export default function VisualizationPanel({
                                         : t("Unsupervised view")}
                                 </span>
                             </div>
-                        </section>
+                        </motion.section>
 
-                        <section className="viz-section">
+                        <motion.section className="viz-section" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.42 }}>
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
@@ -226,9 +227,9 @@ export default function VisualizationPanel({
                                     </p>
                                 )}
                             </div>
-                        </section>
+                        </motion.section>
 
-                        <section className="viz-section">
+                        <motion.section className="viz-section" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.42 }}>
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
@@ -281,9 +282,9 @@ export default function VisualizationPanel({
                                     </div>
                                 </div>
                             </div>
-                        </section>
+                        </motion.section>
 
-                        <section className="viz-section">
+                        <motion.section className="viz-section" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.42 }}>
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
@@ -321,9 +322,9 @@ export default function VisualizationPanel({
                                     </button>
                                 ))}
                             </div>
-                        </section>
+                        </motion.section>
 
-                        <section className="viz-section">
+                        <motion.section className="viz-section" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.42 }}>
                             <div className="viz-section-heading">
                                 <div>
                                     <div className="viz-section-title">
@@ -357,10 +358,10 @@ export default function VisualizationPanel({
                                     </div>
                                 </div>
                             </div>
-                        </section>
+                        </motion.section>
                     </>
                 )}
             </div>
-        </section>
+        </motion.section>
     );
 }
