@@ -1119,3 +1119,38 @@ html[dir="rtl"] .execution-button { direction: ltr; }
     border-right: 0;
   }
 }
+
+
+/* RTL layout corrections: preserve visual column and control order. */
+html[dir="rtl"] .workspace-upgraded {
+  direction: ltr;
+}
+html[dir="rtl"] .workspace-controls,
+html[dir="rtl"] .visualization-scroll-area {
+  direction: rtl;
+}
+html[dir="rtl"] .execution-compact-controls {
+  direction: ltr;
+}
+html[dir="rtl"] .execution-fixed input[type="range"],
+html[dir="rtl"] .control-panel input[type="range"] {
+  direction: ltr;
+}
+html[dir="rtl"] .control-value,
+html[dir="rtl"] .metric-value,
+html[dir="rtl"] .summary-stats strong,
+html[dir="rtl"] .detail-row strong,
+html[dir="rtl"] .equation-block code,
+html[dir="rtl"] .control-select,
+html[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+html[dir="rtl"] .execution-step-title {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .execution-panel .panel-description {
+  direction: rtl;
+}

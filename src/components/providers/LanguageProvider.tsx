@@ -266,6 +266,75 @@ const fa: Record<string, string> = {
   "Find the eigenvalues and eigenvectors of the covariance matrix. The first principal component has the largest eigenvalue.": "مقدارهای ویژه و بردارهای ویژه ماتریس کوواریانس را محاسبه کنید. مؤلفه اصلی اول بزرگ‌ترین مقدار ویژه را دارد.",
   "Project each centered observation onto the first principal component. This reduces the two-dimensional data to one dimension.": "هر نمونه مرکزسازی‌شده را روی مؤلفه اصلی اول فرافکنی کنید. با این کار داده دوبعدی به یک بعد کاهش می‌یابد.",
   "PCA transforms correlated features into orthogonal principal components ordered by explained variance.": "روش PCA ویژگی‌های هم‌بسته را به مؤلفه‌های اصلی متعامد تبدیل می‌کند که بر اساس واریانس تبیین‌شده مرتب شده‌اند.",
+
+  "Evaluate SVM": "ارزیابی SVM",
+  "Current training step": "گام فعلی آموزش",
+  "The network is initialized. Advance one step to run forward propagation and backpropagation.": "شبکه مقداردهی اولیه شده است. برای اجرای گذر رو به جلو و پس‌انتشار خطا، یک گام جلو بروید.",
+  "This view shows the exact weights and loss saved at epoch ": "در این بخش، وزن‌ها و مقدار خطای ثبت‌شده در دوره ",
+  "Training samples": "نمونه‌های آموزشی",
+  "Parameters": "پارامترها",
+  "Activation": "تابع فعال‌ساز",
+  "trainingSamples": "نمونه‌های آموزشی",
+  "testingSamples": "نمونه‌های آزمون",
+  "queryX": "مختصات X نمونه ورودی",
+  "queryY": "مختصات Y نمونه ورودی",
+  "neighborsFound": "تعداد همسایه‌های پیدا‌شده",
+  "distance": "فاصله",
+  "prediction": "پیش‌بینی",
+  "actual": "مقدار واقعی",
+  "correct": "پیش‌بینی درست",
+  "classes": "تعداد کلاس‌ها",
+  "prior": "احتمال پیشین",
+  "meanX": "میانگین X",
+  "meanY": "میانگین Y",
+  "varianceX": "واریانس X",
+  "varianceY": "واریانس Y",
+  "testSamples": "نمونه‌های آزمون",
+  "epoch": "دوره آموزش",
+  "hingeLoss": "زیان لولا",
+  "weightX": "وزن X",
+  "weightY": "وزن Y",
+  "accuracy": "دقت",
+  "margin": "حاشیه",
+  "weightNorm": "هنجار بردار وزن",
+  "mse": "میانگین مربعات خطا",
+  "rSquared": "ضریب تعیین",
+  "slope": "شیب",
+  "intercept": "عرض از مبدأ",
+  "clusters": "تعداد خوشه‌ها",
+  "inertia": "اینرسی خوشه‌ها",
+  "iteration": "تکرار",
+  "changedPoints": "نقاط تغییرکرده",
+  "centroidMovement": "میزان جابه‌جایی مراکز",
+  "eigenvalue1": "مقدار ویژه اول",
+  "eigenvalue2": "مقدار ویژه دوم",
+  "explainedVariance": "واریانس تبیین‌شده",
+  "explainedVariance2": "واریانس تبیین‌شده دوم",
+  "projectedDimensions": "ابعاد پس از فرافکنی",
+  "originalDimensions": "ابعاد اولیه",
+  "projectionMean": "میانگین فرافکنی",
+  "covarianceXX": "کوواریانس X با X",
+  "covarianceYY": "کوواریانس Y با Y",
+  "depth": "عمق درخت",
+  "splits": "تعداد تقسیم‌ها",
+  "nodes": "تعداد گره‌ها",
+  "outputUnits": "واحدهای خروجی",
+  "hiddenLayers": "لایه‌های پنهان",
+  "inputFeatures": "ویژگی‌های ورودی",
+  "Overall interpretation of this algorithm run.": "تفسیر کلی نتیجه اجرای این الگوریتم.",
+  "points": "نقطه",
+  "Epoch ": "دوره ",
+  "First step": "گام اول",
+  "Previous step": "گام قبلی",
+  "Next step": "گام بعدی",
+  "Last step": "گام آخر",
+  "Execution timeline": "خط زمان اجرا",
+  "Training timeline": "خط زمان آموزش",
+  "Activation function": "تابع فعال‌ساز",
+  "Hidden layer configuration": "تنظیم لایه‌های پنهان",
+  "Scrollable neural network architecture": "معماری شبکه عصبی قابل پیمایش",
+  "The output changes as you move through the training history.": "با حرکت در تاریخچه آموزش، خروجی مدل تغییر می‌کند.",
+
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -279,7 +348,26 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo<LanguageContextValue>(() => ({
     language,
     setLanguage: setLanguageState,
-    t: (value: string) => language === "fa" ? (fa[value] ?? value) : value,
+    t: (value: string) => {
+      if (language !== "fa") return value;
+      const exact = fa[value];
+      if (exact) return exact;
+      const ordinal = value.match(/^The (\\d+)(?:st|nd|rd|th) nearest observation is (.+)\\.$/);
+      if (ordinal) return `نمونه ${ordinal[2]} نزدیک‌ترین نمونه در رتبه ${ordinal[1]} است.`;
+      const neighbor = value.match(/^Neighbor (\\d+)$/);
+      if (neighbor) return `همسایه ${neighbor[1]}`;
+      const point = value.match(/^Point (\\d+), distance ([\\d.eE+-]+), class (-?\\d+)$/);
+      if (point) return `نقطه ${point[1]}، فاصله ${point[2]}، کلاس ${point[3]}`;
+      const prior = value.match(/^Prior: ([\\d.eE+-]+)$/);
+      if (prior) return `احتمال پیشین: ${prior[1]}`;
+      const posterior = value.match(/^Log posterior: ([\\d.eE+-]+)$/);
+      if (posterior) return `لگاریتم احتمال پسین: ${posterior[1]}`;
+      const classLabel = value.match(/^Class (-?\\d+)$/);
+      if (classLabel) return `کلاس ${classLabel[1]}`;
+      const epoch = value.match(/^Epoch (\\d+): (.+)$/);
+      if (epoch) return `دوره ${epoch[1]}: ${fa[epoch[2]] ?? epoch[2]}`;
+      return value;
+    },
   }), [language]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

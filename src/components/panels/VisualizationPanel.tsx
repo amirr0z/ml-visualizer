@@ -336,7 +336,7 @@ export default function VisualizationPanel({
                                 </div>
                             </div>
                             <div className="summary-card">
-                                <p>{result.summary}</p>
+                                <p>{t(result.summary)}</p>
                                 <div className="summary-stats">
                                     <div>
                                         <span>{t("Algorithm")}</span>
@@ -348,7 +348,7 @@ export default function VisualizationPanel({
                                     </div>
                                     <div>
                                         <span>{t("Training data")}</span>
-                                        <strong>{samples} points</strong>
+                                        <strong>{samples} {t("points")}</strong>
                                     </div>
                                     <div>
                                         <span>{t("Current stage")}</span>

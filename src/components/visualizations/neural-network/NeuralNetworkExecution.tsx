@@ -105,7 +105,7 @@ export default function NeuralNetworkExecution({
                 title={
                     step === 0
                         ? t("Initialize weights and biases")
-                        : t("Epoch") + " " + step + ": " + t("forward propagation, loss calculation, backpropagation, and gradient descent")
+                        : t("Epoch " + step + ": forward propagation, loss calculation, backpropagation, and gradient descent")
                 }
             >
                 {step === 0
