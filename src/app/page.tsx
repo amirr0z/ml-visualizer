@@ -13,7 +13,6 @@ export default function Home() {
     const { resolvedTheme, setTheme } = useTheme();
     const mounted = useMounted();
     const w = useAlgorithmWorkspace();
-    const networkResetKey = `${w.dataset}:${w.samples}:${w.noise}:${w.seed}`;
     const controls = (
         <>
             <DatasetPanel
@@ -64,7 +63,6 @@ export default function Home() {
             setPlaying={w.setPlaying}
             learningRate={w.parameters.learningRate}
             epochs={w.parameters.epochs}
-            resetKey={networkResetKey}
         />
     );
     return (

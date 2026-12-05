@@ -44,7 +44,6 @@ interface Props {
     setPlaying: (v: boolean) => void;
     learningRate: number;
     epochs: number;
-    resetKey: string;
 }
 export default function VisualizationPanel({
     selectedDataset,
@@ -65,7 +64,6 @@ export default function VisualizationPanel({
     setPlaying,
     learningRate,
     epochs,
-    resetKey,
 }: Props) {
     const { t } = useLanguage();
     return (
@@ -86,7 +84,6 @@ export default function VisualizationPanel({
             <div className="visualization-scroll-content">
                 {algorithm === "Neural Network" ? (
                     <NeuralNetworkPlayground
-                        key={resetKey}
                         points={points}
                         learningRate={learningRate}
                         epochs={epochs}

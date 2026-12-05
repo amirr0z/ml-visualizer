@@ -64,7 +64,7 @@ export default function NeuralNetworkPlayground({
                     execution,
                     document.getElementById("neural-network-execution-slot")!,
                 )}
-            <motion.div className="space-y-5" initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+            <motion.div className="space-y-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
                 <NetworkArchitecture frame={nn.frame} />
                 <DecisionBoundary
                     grid={nn.grid}

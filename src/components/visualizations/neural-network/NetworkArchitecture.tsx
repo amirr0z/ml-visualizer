@@ -43,7 +43,7 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {
                                         return (
                                             <g key={i + "-" + j}>
                                                 <title>{t("Connection weight")}: {w.toFixed(4)}</title>
-                                                <motion.line initial={false} animate={{ pathLength: 1, opacity: 0.85 }} transition={{ duration: 0.42, delay: Math.min(l * 0.07, 0.28) }}
+                                                <motion.line initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.85 }} transition={{ duration: 0.42, delay: Math.min(l * 0.07, 0.28) }}
                                                     x1={x1}
                                                     y1={y1}
                                                     x2={x2}
@@ -86,7 +86,7 @@ export default function NetworkArchitecture({ frame }: { frame: Frame }) {
                             </text>
                             {Array.from({ length: count }, (_, i) => (
                                 <g key={i}>
-                                    <motion.circle initial={false} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 280, damping: 20, delay: Math.min(l * 0.06 + i * 0.012, 0.35) }} style={{ transformOrigin: `${xAt(l)}px ${yAt(l, i)}px` }}
+                                    <motion.circle initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 280, damping: 20, delay: Math.min(l * 0.06 + i * 0.012, 0.35) }} style={{ transformOrigin: `${xAt(l)}px ${yAt(l, i)}px` }}
                                         cx={xAt(l)}
                                         cy={yAt(l, i)}
                                         r="19"

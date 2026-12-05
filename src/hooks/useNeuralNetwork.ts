@@ -83,6 +83,13 @@ export function useNeuralNetwork(
         setPlaying(false);
         setError("");
     }
+    const resetRef = useRef(reset);
+    useEffect(() => {
+        resetRef.current = reset;
+    }, [reset]);
+    useEffect(() => {
+        resetRef.current();
+    }, [points]);
     function applyArchitecture() {
         const nextArchitecture = arch + 1;
         setArch(nextArchitecture);
