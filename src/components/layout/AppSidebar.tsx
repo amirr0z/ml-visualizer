@@ -28,7 +28,7 @@ export default function AppSidebar({ sidebarOpen, algorithm, selectAlgorithm, se
         </div>
         <div className="sidebar-section">
           <div className="sidebar-label">{t("Algorithms")}</div>
-          {groups.map((group) => <div key={group.name} className="algorithm-group">
+          {groups.filter((group) => group.name !== "Dimensionality Reduction").map((group) => <div key={group.name} className="algorithm-group">
             <div className="algorithm-group-title">{t(group.name)}</div>
             {group.algorithms.map((name) => <motion.button key={name} onClick={() => selectAlgorithm(name)} whileHover={{ x: 3 }} whileTap={{ scale: 0.985 }} className={`algorithm-item ${algorithm === name ? "active" : ""}`}><span dir="ltr">{name}</span></motion.button>)}
           </div>)}
