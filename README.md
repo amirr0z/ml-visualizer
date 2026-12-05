@@ -188,6 +188,29 @@ The neural network has a separate training flow because it produces a history of
 - \`.github/workflows/deploy.yml\`: deploys the static site from the deployment branch (\`main\`).
 - \`public/\`: static public assets.
 
+## Key functions
+
+The main functions form the path from user input to the rendered result:
+
+| Function | File | Purpose |
+| --- | --- | --- |
+| `generateDataset(config)` | `datasets/generateDataset.ts` | Creates deterministic synthetic points from dataset type, sample count, noise, and seed. |
+| `runAlgorithm(input)` | `algorithms/engine.ts` | Validates parameters and dispatches to the selected algorithm. |
+| `runTree(points, params, seed, algorithm)` | `classification/decisionTrees.ts` | Trains CART or C4.5, predicts the held-out observations, and emits progressive tree snapshots. |
+| `runKNN(points, params, seed)` | `classification/classifiers.ts` | Ranks training points by Euclidean distance and demonstrates K-neighbor voting on a query point. |
+| `runNaiveBayes(points, seed)` | `classification/classifiers.ts` | Estimates Gaussian class statistics and evaluates posterior scores. |
+| `runSVM(points, params, seed)` | `classification/classifiers.ts` | Trains and evaluates a binary linear SVM. |
+| `runKMeans(points, params, seed)` | `clustering/kmeans.ts` | Initializes centroids and records assignment/update iterations until convergence. |
+| `runLinearRegression(points, params)` | `regression/linearRegression.ts` | Optimizes the line parameters and records training/evaluation snapshots. |
+| `runPCA(points)` | `dimensionalityReduction/pca.ts` | Computes the two-dimensional PCA transformation and projection. |
+| `snapshot(...)` / `makeResult(...)` | `algorithms/shared.ts` | Create the common step and result structures consumed by the UI. |
+| `getSnapshotAt(snapshots, step)` | `execution/timeline.ts` | Selects a valid snapshot for the current execution step. |
+| `safeParameters(parameters)` | `algorithms/utils.ts` | Normalizes and bounds algorithm parameter values before dispatch. |
+
+The workspace hook exposes actions such as `selectAlgorithm`, `updateParameter`, `resetExecution`, and `togglePlay`. The neural-network hook exposes `reset`, `applyArchitecture`, `setStep`, and `next` to control its own training history.
+
+For neural networks, `init(sizes, seed)` initializes the model, `act` and `deriv` implement activation functions and derivatives, `forward` performs inference, and `trainOne` computes one full-batch backpropagation update.
+
 ## Dataset generation
 
 All datasets are generated in the browser by \`generateDataset\`. A seeded pseudo-random generator makes a configuration reproducible: the same dataset type, sample count, noise, and seed produce the same points. Gaussian noise is applied to generated coordinates (the regression dataset uses noise in its target value). The available generators are:
@@ -398,6 +421,29 @@ AlgorithmResult: مراحل + معیارها + خلاصه
 - \`.github/workflows/test.yml\`: اعتبارسنجی تغییرات در گردش‌کار شاخه test.
 - \`.github/workflows/deploy.yml\`: انتشار خروجی استاتیک از شاخه انتشار یعنی \`main\`.
 - \`public/\`: فایل‌های استاتیک عمومی پروژه.
+
+## توابع اصلی پروژه
+
+توابع اصلی، ورودی کاربر را به نتیجه قابل نمایش در رابط کاربری تبدیل می‌کنند:
+
+| تابع | فایل | کاربرد |
+| --- | --- | --- |
+| `generateDataset(config)` | `datasets/generateDataset.ts` | تولید نقاط مصنوعی بر اساس نوع داده، تعداد نمونه، نویز و Seed. |
+| `runAlgorithm(input)` | `algorithms/engine.ts` | اعتبارسنجی پارامترها و ارسال درخواست به پیاده‌سازی الگوریتم انتخاب‌شده. |
+| `runTree(points, params, seed, algorithm)` | `classification/decisionTrees.ts` | آموزش CART یا C4.5، پیش‌بینی نمونه‌های آزمون و تولید مراحل تدریجی درخت. |
+| `runKNN(points, params, seed)` | `classification/classifiers.ts` | مرتب‌سازی نقاط آموزشی بر اساس فاصله اقلیدسی و نمایش رأی‌گیری K همسایه برای یک نمونه. |
+| `runNaiveBayes(points, seed)` | `classification/classifiers.ts` | تخمین آمار گاوسی کلاس‌ها و محاسبه امتیازهای پسین. |
+| `runSVM(points, params, seed)` | `classification/classifiers.ts` | آموزش و ارزیابی SVM خطی دودویی. |
+| `runKMeans(points, params, seed)` | `clustering/kmeans.ts` | مقداردهی اولیه مراکز و ثبت مراحل تخصیص و به‌روزرسانی تا همگرایی. |
+| `runLinearRegression(points, params)` | `regression/linearRegression.ts` | بهینه‌سازی پارامترهای خط و ثبت مراحل آموزش و ارزیابی. |
+| `runPCA(points)` | `dimensionalityReduction/pca.ts` | محاسبه تبدیل PCA دوبعدی و فرافکنی داده‌ها. |
+| `snapshot(...)` و `makeResult(...)` | `algorithms/shared.ts` | ساخت ساختار مشترک مراحل اجرا و نتیجه الگوریتم برای رابط کاربری. |
+| `getSnapshotAt(snapshots, step)` | `execution/timeline.ts` | انتخاب Snapshot معتبر بر اساس مرحله فعلی اجرا. |
+| `safeParameters(parameters)` | `algorithms/utils.ts` | اصلاح و محدود کردن مقادیر پارامترها پیش از اجرای الگوریتم. |
+
+هوک فضای کاری توابعی مانند `selectAlgorithm`، `updateParameter`، `resetExecution` و `togglePlay` را برای مدیریت انتخاب‌ها و اجرای مرحله‌ای فراهم می‌کند. هوک شبکه عصبی نیز توابع `reset`، `applyArchitecture`، `setStep` و `next` را برای کنترل تاریخچه آموزش در اختیار رابط کاربری قرار می‌دهد.
+
+در شبکه عصبی، تابع `init(sizes, seed)` مدل را مقداردهی اولیه می‌کند، توابع `act` و `deriv` تابع فعال‌ساز و مشتق آن را پیاده‌سازی می‌کنند، `forward` محاسبه رو به جلو را انجام می‌دهد و `trainOne` یک به‌روزرسانی کامل وزن‌ها با پس‌انتشار خطا را اجرا می‌کند.
 
 ## تولید مجموعه‌داده‌ها
 
